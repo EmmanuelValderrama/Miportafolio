@@ -241,7 +241,7 @@ function applyTheme(theme, announce = false) {
   updateThemeToggle(nextTheme);
 
   if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", nextTheme === "dark" ? "#131515" : "#d9ff3d");
+    themeColorMeta.setAttribute("content", nextTheme === "dark" ? "#10131a" : "#f7f5ef");
   }
 
   if (announce && langStatus) {
