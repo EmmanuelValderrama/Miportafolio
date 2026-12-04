@@ -25,6 +25,10 @@ const translations = {
 
     "lang.aria": "Selector de idioma",
 
+    "theme.toggle": "Cambiar tema",
+    "theme.toLight": "Cambiar a tema claro",
+    "theme.toDark": "Cambiar a tema oscuro",
+
     "hero.kicker": "Hola, soy",
     "hero.role1": "Desarrollador",
     "hero.role2": "Full-Stack",
@@ -77,7 +81,9 @@ const translations = {
     "footer.built": "Hecho a mano con HTML, CSS y JavaScript.",
     "footer.top": "Volver arriba",
 
-    "a11y.langChanged": "Idioma cambiado a español."
+    "a11y.langChanged": "Idioma cambiado a español.",
+    "a11y.themeDark": "Tema oscuro activado.",
+    "a11y.themeLight": "Tema claro activado."
   },
 
   en: {
@@ -97,6 +103,10 @@ const translations = {
     "nav.close": "Close",
 
     "lang.aria": "Language selector",
+
+    "theme.toggle": "Toggle theme",
+    "theme.toLight": "Switch to light theme",
+    "theme.toDark": "Switch to dark theme",
 
     "hero.kicker": "Hi, I'm",
     "hero.role1": "Developer",
@@ -150,13 +160,18 @@ const translations = {
     "footer.built": "Handcrafted with HTML, CSS & JavaScript.",
     "footer.top": "Back to top",
 
-    "a11y.langChanged": "Language changed to English."
+    "a11y.langChanged": "Language changed to English.",
+    "a11y.themeDark": "Dark theme enabled.",
+    "a11y.themeLight": "Light theme enabled."
   }
 };
 
 const root = document.documentElement;
 const langButtons = document.querySelectorAll("[data-lang]");
 const langStatus = document.getElementById("lang-status");
+const themeToggle = document.querySelector(".theme-toggle");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+const THEME_KEY = "portfolio-theme";
 
 function getStoredLanguage() {
   try {
@@ -172,6 +187,51 @@ function storeLanguage(lang) {
     localStorage.setItem("portfolio-lang", lang);
   } catch (error) {
     /* localStorage puede estar bloqueado; el sitio sigue funcionando. */
+  }
+}
+
+function getStoredTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    return stored === "light" || stored === "dark" ? stored : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function storeTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    /* localStorage puede estar bloqueado; el tema sigue funcionando. */
+  }
+}
+
+function updateThemeToggle(theme) {
+  if (!themeToggle) return;
+
+  const dictionary = translations[root.lang] || translations.es;
+  const label = dictionary[theme === "dark" ? "theme.toLight" : "theme.toDark"];
+
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+}
+
+function applyTheme(theme, announce = false) {
+  const nextTheme = theme === "light" ? "light" : "dark";
+
+  root.dataset.theme = nextTheme;
+  storeTheme(nextTheme);
+  updateThemeToggle(nextTheme);
+
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute("content", nextTheme === "dark" ? "#131515" : "#d9ff3d");
+  }
+
+  if (announce && langStatus) {
+    const dictionary = translations[root.lang] || translations.es;
+    langStatus.textContent =
+      dictionary[nextTheme === "dark" ? "a11y.themeDark" : "a11y.themeLight"];
   }
 }
 
@@ -214,6 +274,7 @@ function setLanguage(lang, announce = false) {
   });
 
   localizeCertificateDates(lang);
+  updateThemeToggle(root.dataset.theme || "dark");
 
   document.title = dictionary["meta.title"];
 
@@ -247,12 +308,20 @@ const browserLanguage = (navigator.language || "es").toLowerCase();
 const initialLanguage = getStoredLanguage() || (browserLanguage.startsWith("en") ? "en" : "es");
 
 setLanguage(initialLanguage);
+applyTheme(getStoredTheme() || "dark");
 
 langButtons.forEach((button) => {
   button.addEventListener("click", () => {
     setLanguage(button.dataset.lang, true);
   });
 });
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme, true);
+  });
+}
 
 /* ---------- Menú móvil ---------- */
 
