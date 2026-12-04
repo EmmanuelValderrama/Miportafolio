@@ -193,7 +193,7 @@ def render_cards(certificates: list[dict[str, str]]) -> str:
 
 
 def update_index(
-    index_text: str, cards_html: str, certificate_count: int
+    index_text: str, cards_html: str, certificate_count: int, learning_paths_count: int
 ) -> str:
     """Sustituye el bloque de tarjetas y actualiza el contador."""
     pattern = re.compile(
@@ -213,6 +213,13 @@ def update_index(
     index_text = re.sub(
         r'(<dd id="platzi-count">)\d+(</dd>)',
         rf"\g<1>{certificate_count:02d}\g<2>",
+        index_text,
+        count=1,
+    )
+
+    index_text = re.sub(
+        r'(<span id="platzi-routes-count">)\d+(</span>)',
+        rf"\g<1>{learning_paths_count:02d}\g<2>",
         index_text,
         count=1,
     )
@@ -251,13 +258,28 @@ def main() -> int:
                 file=sys.stderr,
             )
 
+    learning_paths_match = re.search(
+        r'data-qa="profile-stat-learning-paths"[^>]*>'
+        r'<span[^>]*>(\d+)</span>',
+        page,
+    )
+    learning_paths_count = (
+        int(learning_paths_match.group(1)) if learning_paths_match else 0
+    )
+
     index_text = INDEX_PATH.read_text(encoding="utf-8")
-    updated_index = update_index(index_text, render_cards(certificates), len(certificates))
+    updated_index = update_index(
+        index_text,
+        render_cards(certificates),
+        len(certificates),
+        learning_paths_count,
+    )
 
     data = {
         "source": PROFILE_URL,
         "username": USERNAME,
         "count": len(certificates),
+        "learning_paths_count": learning_paths_count,
         "certificates": certificates,
     }
     data_text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"

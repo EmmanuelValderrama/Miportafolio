@@ -9,6 +9,7 @@ Portfolio personal bilingüe (ES/EN) con estética brutalista. Construido con HT
 - Animaciones de entrada, marquesinas y microinteracciones (respetan `prefers-reduced-motion`).
 - Sección de proyectos preparada para que agregues los tuyos.
 - Certificados de Platzi importados automáticamente desde el perfil público.
+- Contador de rutas completadas actualizado automáticamente desde el perfil público.
 - GitHub Action semanal que actualiza los certificados y vuelve a publicar.
 - Metadatos SEO y Open Graph actualizados según el idioma.
 - Cero dependencias de JavaScript. Solo Google Fonts para la tipografía.

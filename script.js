@@ -18,6 +18,7 @@ const translations = {
     "nav.skip": "Saltar al contenido",
     "nav.about": "Sobre mí",
     "nav.projects": "Proyectos",
+    "nav.routes": "Rutas",
     "nav.certs": "Certificados",
     "nav.contact": "Contacto",
     "nav.menu": "Menú",
@@ -63,6 +64,13 @@ const translations = {
     "projects.note": "Más proyectos en camino.",
     "projects.github": "Ver mi GitHub",
 
+    "routes.title": "Rutas completadas",
+    "routes.intro": "Mi progreso en las rutas de aprendizaje de Platzi.",
+    "routes.countLabel": "Rutas completadas",
+    "routes.empty": "Todavía no hay rutas completadas publicadas en mi perfil de Platzi.",
+    "routes.completed": "Ya hay rutas completadas en mi perfil de Platzi.",
+    "routes.profile": "Ver mi perfil de Platzi",
+
     "certs.title": "Certificados",
     "certs.intro": "Aprendizaje continuo, respaldado por certificados. Todos emitidos por Platzi.",
     "certs.approved": "Aprobado en",
@@ -97,6 +105,7 @@ const translations = {
     "nav.skip": "Skip to content",
     "nav.about": "About me",
     "nav.projects": "Projects",
+    "nav.routes": "Learning paths",
     "nav.certs": "Certificates",
     "nav.contact": "Contact",
     "nav.menu": "Menu",
@@ -141,6 +150,13 @@ const translations = {
     "projects.soon": "In progress",
     "projects.note": "More projects on the way.",
     "projects.github": "See my GitHub",
+
+    "routes.title": "Completed learning paths",
+    "routes.intro": "My progress through Platzi learning paths.",
+    "routes.countLabel": "Completed paths",
+    "routes.empty": "No completed learning paths are published on my Platzi profile yet.",
+    "routes.completed": "Completed learning paths are now published on my Platzi profile.",
+    "routes.profile": "Visit my Platzi profile",
 
     "certs.title": "Certificates",
     "certs.intro": "Continuous learning, backed by certificates. All issued by Platzi.",
@@ -272,6 +288,17 @@ function setLanguage(lang, announce = false) {
       element.setAttribute("aria-label", dictionary[key]);
     }
   });
+
+  const routesStatus = document.getElementById("routes-status");
+  const routesCount = document.getElementById("platzi-routes-count");
+  const learningPathsCount = Number.parseInt(routesCount?.textContent || "0", 10);
+
+  if (routesStatus) {
+    routesStatus.textContent =
+      learningPathsCount > 0
+        ? dictionary["routes.completed"]
+        : dictionary["routes.empty"];
+  }
 
   localizeCertificateDates(lang);
   updateThemeToggle(root.dataset.theme || "dark");
