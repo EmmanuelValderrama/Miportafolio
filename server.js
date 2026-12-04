@@ -15,7 +15,7 @@ const GITHUB_CACHE_TTL_MS = 10 * 60 * 1000;
 
 const PLATZI_USERNAME = "emanuelvalderrama234";
 const PLATZI_PROFILE_URL = `https://platzi.com/p/${PLATZI_USERNAME}/`;
-const PLATZI_CACHE_TTL_MS = 30 * 60 * 1000;
+const PLATZI_CACHE_TTL_MS = 60 * 60 * 1000;
 const PLATZI_DATA_PATH = path.join(__dirname, "data", "certificates.json");
 
 let githubCache = {
@@ -348,4 +348,8 @@ app.get("/", (_req, res) => {
 
 app.listen(PORT, HOST, () => {
   console.log(`Portfolio server running at http://${HOST}:${PORT}`);
+  loadPlatziData(false).catch(() => {});
+  setInterval(() => {
+    loadPlatziData(true).catch(() => {});
+  }, PLATZI_CACHE_TTL_MS).unref();
 });
