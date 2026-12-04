@@ -67,6 +67,7 @@
         <a href="#rutas" data-i18n="nav.routes">Rutas</a>
         <a href="#certificados" data-i18n="nav.certs">Certificados</a>
         <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+        <a href="#github" data-i18n="nav.github">GitHub</a>
       </nav>
 
       <div class="header-actions">
@@ -102,7 +103,6 @@
           </p>
           <h1 class="hero-title">
             <span class="hero-line" data-i18n="hero.role1">Desarrollador</span>
-            <span class="hero-line hero-line--outline" data-i18n="hero.role2">Full-Stack</span>
           </h1>
         </div>
 
@@ -458,6 +458,68 @@
             </ul>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <section class="section github-section" id="github">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <span class="section-index" aria-hidden="true">05</span>
+            <h2 class="section-title" data-i18n="github.title">GitHub en vivo</h2>
+          </div>
+          <p class="section-intro" data-i18n="github.intro">Actividad pública reciente y repositorios actualizados de @EmmanuelValderrama en tiempo real.</p>
+        </div>
+
+        <div class="github-toolbar reveal">
+          <div class="github-tabs" role="tablist" aria-label="Vistas de GitHub" data-i18n-aria-label="github.tabsAria">
+            <button
+              class="github-tab is-active"
+              type="button"
+              role="tab"
+              id="github-tab-activity"
+              aria-selected="true"
+              aria-controls="github-panel-activity"
+              data-github-tab="activity"
+              data-i18n="github.tabActivity"
+            >Actividad reciente</button>
+            <button
+              class="github-tab"
+              type="button"
+              role="tab"
+              id="github-tab-repos"
+              aria-selected="false"
+              aria-controls="github-panel-repos"
+              data-github-tab="repos"
+              data-i18n="github.tabRepos"
+            >Repositorios</button>
+          </div>
+
+          <div class="github-toolbar-meta">
+            <span class="github-stats" id="github-stats"></span>
+            <button class="github-refresh" type="button" id="github-refresh" data-i18n="github.refresh">Actualizar</button>
+          </div>
+        </div>
+
+        <div class="github-panel" id="github-panel-activity" role="tabpanel" aria-labelledby="github-tab-activity">
+          <div class="github-charts-grid" id="github-activity-charts" aria-live="polite">
+            <p class="github-state" data-i18n="github.loading">Cargando actividad pública de GitHub...</p>
+          </div>
+        </div>
+
+        <div class="github-panel" id="github-panel-repos" role="tabpanel" aria-labelledby="github-tab-repos" hidden>
+          <div class="github-charts-grid" id="github-repos-charts" aria-live="polite">
+            <p class="github-state" data-i18n="github.loading">Cargando actividad pública de GitHub...</p>
+          </div>
+        </div>
+
+        <p class="projects-note github-note reveal">
+          <span id="github-updated-note" data-i18n="github.cacheNote">Datos públicos de GitHub guardados en caché durante 10 min.</span>
+          <a href="https://github.com/EmmanuelValderrama" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="github.profileLink">Abrir perfil en GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </p>
       </div>
     </section>
   </main>
