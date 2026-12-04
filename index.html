@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Emmanuel Valderrama — Desarrollador Full-Stack</title>
+  <meta name="description" content="Portfolio de Emmanuel Valderrama, desarrollador full-stack. Proyectos, certificados de Platzi y contacto.">
+  <meta name="author" content="Emmanuel Valderrama">
+  <meta name="theme-color" content="#d9ff3d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Emmanuel Valderrama — Desarrollador Full-Stack">
+  <meta property="og:description" content="Portfolio de Emmanuel Valderrama, desarrollador full-stack. Proyectos, certificados de Platzi y contacto.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido" data-i18n="nav.skip">Saltar al contenido</a>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Open to work <b>✦</b> Disponible para proyectos <b>✦</b> Open to work <b>✦</b> Disponible para proyectos <b>✦</b> Open to work <b>✦</b> Disponible para proyectos <b>✦</b></span>
+      <span>Open to work <b>✦</b> Disponible para proyectos <b>✦</b> Open to work <b>✦</b> Disponible para proyectos <b>✦</b> Open to work <b>✦</b> Disponible para proyectos <b>✦</b></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">✦</span>
+        <span class="logo-text" data-i18n="site.logo">Emmanuel</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal" data-i18n-aria-label="nav.aria">
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#certificados" data-i18n="nav.certs">Certificados</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language" data-i18n-aria-label="lang.aria">
+          <button class="lang-btn is-active" type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-label menu-label--open" data-i18n="nav.menu">Menú</span>
+          <span class="menu-label menu-label--close" data-i18n="nav.close">Cerrar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-top reveal">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">Hola, soy</span>
+            <span class="eyebrow-name" data-i18n="site.name">Emmanuel Valderrama</span>
+          </p>
+          <h1 class="hero-title">
+            <span class="hero-line" data-i18n="hero.role1">Desarrollador</span>
+            <span class="hero-line hero-line--outline" data-i18n="hero.role2">Full-Stack</span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-intro reveal">
+            <p class="hero-desc" data-i18n="hero.desc">Construyo productos web de principio a fin: interfaces claras, código mantenible y detalles que se sienten bien. Actualmente busco mi primera oportunidad como desarrollador.</p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#proyectos">
+                <span data-i18n="hero.ctaProjects">Ver proyectos</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--ghost" href="#contacto" data-i18n="hero.ctaContact">Hablemos</a>
+            </div>
+            <p class="hero-location">
+              <span class="hero-location-icon" aria-hidden="true">◎</span>
+              <span data-i18n="hero.location">Remoto · Worldwide</span>
+            </p>
+          </div>
+
+          <div class="hero-side reveal" style="--delay: .1s">
+            <p class="sticker">
+              <span aria-hidden="true">★</span>
+              <span data-i18n="hero.available">Disponible para proyectos</span>
+              <span aria-hidden="true">★</span>
+            </p>
+            <div class="terminal">
+              <div class="terminal-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <p>emmanuel — zsh</p>
+              </div>
+              <pre class="terminal-body"><code><span class="prompt">$</span> whoami
+<span class="out">&gt; emmanuel</span>
+<span class="prompt">$</span> stack --list
+<span class="out">&gt; python · javascript · react · sql</span>
+<span class="prompt">$</span> status
+<span class="out out--acid">&gt; <span data-i18n="terminal.status">open to work</span> ✓</span>
+<span class="prompt">$</span> <span class="cursor" aria-hidden="true">█</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML <b>✦</b> CSS <b>✦</b> JavaScript <b>✦</b> React <b>✦</b> Node.js <b>✦</b> SQL <b>✦</b> Git <b>✦</b> GitHub <b>✦</b> Figma <b>✦</b> Platzi <b>✦</b></span>
+        <span>HTML <b>✦</b> CSS <b>✦</b> JavaScript <b>✦</b> React <b>✦</b> Node.js <b>✦</b> SQL <b>✦</b> Git <b>✦</b> GitHub <b>✦</b> Figma <b>✦</b> Platzi <b>✦</b></span>
+      </div>
+    </div>
+
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <span class="section-index" aria-hidden="true">01</span>
+            <h2 class="section-title" data-i18n="about.title">Sobre mí</h2>
+          </div>
+          <p class="section-intro" data-i18n="about.intro">Un poco sobre quién soy, qué hago y hacia dónde voy.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="about-lead" data-i18n="about.lead">Nunca dejo de aprender y me adapto fácilmente.</p>
+            <p data-i18n="about.p1">Soy un desarrollador siempre en formación. Empecé con Python y vibe coding, y desde entonces no he parado. Me gusta convertir ideas en productos reales y aprender construyendo.</p>
+            <p data-i18n="about.p2">Actualmente complemento mi formación con los cursos de Platzi y proyectos personales. Busco un equipo donde pueda aportar, crecer y seguir escribiendo código con propósito.</p>
+          </div>
+
+          <aside class="fact-card reveal" style="--delay: .1s" aria-labelledby="facts-title">
+            <h3 class="fact-card-title" id="facts-title" data-i18n="about.factsTitle">En números</h3>
+            <dl class="facts">
+              <div><dt data-i18n="about.fact1">Certificados Platzi</dt><dd id="platzi-count">09</dd></div>
+              <div><dt data-i18n="about.fact2">Proyectos publicados</dt><dd>00</dd></div>
+              <div><dt data-i18n="about.fact3">Cafés por semana</dt><dd class="fact-infinity">∞</dd></div>
+              <div><dt data-i18n="about.fact4">Ganas de aprender</dt><dd>100%</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <span class="section-index" aria-hidden="true">02</span>
+            <h2 class="section-title" data-i18n="projects.title">Proyectos</h2>
+          </div>
+          <p class="section-intro" data-i18n="projects.intro">Una selección de lo que estoy construyendo. Cada proyecto es una excusa para aprender algo nuevo y dejarlo funcionando en producción.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- EDITAR: reemplaza esta tarjeta con tu primer proyecto real -->
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <span class="project-visual-num">01</span>
+              <span class="project-visual-mark">✳</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">// 01</span>
+                <span class="project-status" data-i18n="projects.status">Próximamente</span>
+              </div>
+              <h3 class="project-title" data-i18n="projects.p1name">Tu primer proyecto</h3>
+              <p class="project-desc" data-i18n="projects.p1desc">Una app que resuelve un problema real. Aquí contaré el reto, las decisiones técnicas y lo que aprendí construyéndola.</p>
+              <ul class="tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <span class="project-link project-link--disabled">
+                <span data-i18n="projects.soon">En construcción</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay: .08s">
+            <div class="project-visual" aria-hidden="true">
+              <span class="project-visual-num">02</span>
+              <span class="project-visual-mark">✳</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">// 02</span>
+                <span class="project-status" data-i18n="projects.status">Próximamente</span>
+              </div>
+              <h3 class="project-title" data-i18n="projects.p2name">Tu segundo proyecto</h3>
+              <p class="project-desc" data-i18n="projects.p2desc">Un proyecto para poner a prueba el stack completo: interfaz, lógica, datos y despliegue. Muy pronto.</p>
+              <ul class="tags">
+                <li>React</li>
+                <li>Node.js</li>
+                <li>SQL</li>
+              </ul>
+              <span class="project-link project-link--disabled">
+                <span data-i18n="projects.soon">En construcción</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay: .16s">
+            <div class="project-visual" aria-hidden="true">
+              <span class="project-visual-num">03</span>
+              <span class="project-visual-mark">✳</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">// 03</span>
+                <span class="project-status" data-i18n="projects.status">Próximamente</span>
+              </div>
+              <h3 class="project-title" data-i18n="projects.p3name">Tu próximo reto</h3>
+              <p class="project-desc" data-i18n="projects.p3desc">El siguiente experimento ya está en el horno. Este espacio está reservado para el próximo reto.</p>
+              <ul class="tags">
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Deploy</li>
+              </ul>
+              <span class="project-link project-link--disabled">
+                <span data-i18n="projects.soon">En construcción</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects-note reveal">
+          <span data-i18n="projects.note">Más proyectos en camino.</span>
+          <a href="https://github.com/EmmanuelValderrama" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="projects.github">Ver mi GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="certificados">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <span class="section-index" aria-hidden="true">03</span>
+            <h2 class="section-title" data-i18n="certs.title">Certificados</h2>
+          </div>
+          <p class="section-intro" data-i18n="certs.intro">Aprendizaje continuo, respaldado por certificados. Todos emitidos por Platzi.</p>
+        </div>
+
+        <div class="certs-grid" id="certs-grid">
+          <!-- PLATZI_CERTIFICATES_START -->
+          <article class="cert-card reveal">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Git y GitHub</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-12-02" data-cert-date>dic 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/11059-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal" style="--delay: 0.06s">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Antigravity 2.0</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-30" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/13803-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal" style="--delay: 0.12s">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Inglés Básico A2: Adverbios y Expresiones de Tiempo</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-28" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/12671-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Vibe Coding con Google AI Studio</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-19" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/13091-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal" style="--delay: 0.06s">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Prompt Engineering</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-17" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/12323-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal" style="--delay: 0.12s">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Inglés Básico A2: Preguntas y Respuestas Comunes</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-17" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/4988-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Fundamentos de Matemáticas</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-15" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/12164-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal" style="--delay: 0.06s">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Finanzas Personales con Inteligencia Artificial</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-15" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/13840-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="cert-card reveal" style="--delay: 0.12s">
+            <div class="cert-head">
+              <span class="cert-badge">Platzi</span>
+              <span class="cert-year">2026</span>
+            </div>
+            <h3 class="cert-title">Curso de Inglés Básico A1: Verbo To Be</h3>
+            <p class="cert-meta"><span data-i18n="certs.approved">Aprobado en</span> <time datetime="2026-11-14" data-cert-date>nov 2026</time></p>
+            <a class="cert-link" href="https://platzi.com/p/emanuelvalderrama234/curso/11944-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="certs.view">Ver certificado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <!-- PLATZI_CERTIFICATES_END -->
+        </div>
+
+        <p class="certs-note reveal">
+          <span data-i18n="certs.all">¿Quieres verlos todos?</span>
+          <a href="https://platzi.com/p/emanuelvalderrama234/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="certs.profile">Visita mi perfil de Platzi</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contacto">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-main reveal">
+            <p class="contact-kicker" data-i18n="contact.kicker">¿Trabajamos juntos?</p>
+            <h2 class="contact-title" data-i18n="contact.title">Hablemos</h2>
+            <p class="contact-desc" data-i18n="contact.desc">Tengo disponibilidad para prácticas, roles junior y proyectos freelance. Si tienes una idea o una vacante, mi bandeja de entrada está abierta.</p>
+            <p class="contact-label" data-i18n="contact.emailLabel">Escríbeme</p>
+            <a class="contact-email" href="mailto:emanuelvalderrama234@gmail.com">emanuelvalderrama234@<wbr>gmail.com <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <aside class="contact-side reveal" style="--delay: .1s" aria-labelledby="socials-title">
+            <h3 id="socials-title" data-i18n="contact.socialsTitle">Encuéntrame en</h3>
+            <ul class="social-list" aria-label="Redes sociales" data-i18n-aria-label="socials.aria">
+              <li><a href="https://github.com/EmmanuelValderrama" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>@EmmanuelValderrama ↗</span></a></li>
+              <li><a href="https://platzi.com/p/emanuelvalderrama234/" target="_blank" rel="noopener noreferrer"><span>Platzi</span><span>@emanuelvalderrama234 ↗</span></a></li>
+              <li><a href="mailto:emanuelvalderrama234@gmail.com"><span>Email</span><span>emanuelvalderrama234@gmail.com ↗</span></a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> <span data-i18n="site.name">Emmanuel Valderrama</span>. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+      <p data-i18n="footer.built">Hecho a mano con HTML, CSS y JavaScript.</p>
+      <a class="footer-top" href="#top"><span data-i18n="footer.top">Volver arriba</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <div class="sr-only" aria-live="polite" id="lang-status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
