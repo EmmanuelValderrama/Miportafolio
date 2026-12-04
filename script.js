@@ -78,6 +78,11 @@ const translations = {
     "certs.view": "Ver certificado",
     "certs.all": "¿Quieres verlos todos?",
     "certs.profile": "Visita mi perfil de Platzi",
+    "certs.rankTop": "Mostrando los {shown} más técnicos y exigentes de {total}",
+    "certs.rankAll": "Mostrando los {total} certificados ordenados por exigencia técnica",
+    "certs.showMore": "Ver {count} más",
+    "certs.showMoreSingle": "Ver 1 más",
+    "certs.showLess": "Ver menos (solo top {limit})",
 
     "contact.kicker": "¿Trabajamos juntos?",
     "contact.title": "Hablemos",
@@ -215,6 +220,11 @@ const translations = {
     "certs.view": "View certificate",
     "certs.all": "Want to see them all?",
     "certs.profile": "Visit my Platzi profile",
+    "certs.rankTop": "Showing the {shown} most technical & challenging of {total}",
+    "certs.rankAll": "Showing all {total} certificates ranked by technical depth",
+    "certs.showMore": "Show {count} more",
+    "certs.showMoreSingle": "Show 1 more",
+    "certs.showLess": "Show less (top {limit} only)",
 
     "contact.kicker": "Let's work together?",
     "contact.title": "Let's talk",
@@ -371,6 +381,7 @@ function localizeCertificateDates(lang) {
 }
 
 let githubSectionReady = false;
+let platziSectionReady = false;
 
 function setLanguage(lang, announce = false) {
   const dictionary = translations[lang] || translations.es;
@@ -434,6 +445,10 @@ function setLanguage(lang, announce = false) {
 
   if (githubSectionReady) {
     renderGithubContent();
+  }
+
+  if (platziSectionReady && platziState.payload) {
+    renderPlatziData(platziState.payload);
   }
 }
 
@@ -1515,3 +1530,366 @@ if (githubActivityCharts && githubReposCharts) {
   githubSectionReady = true;
   loadGithubActivity(false);
 }
+
+/* ---------- Certificados y rutas de Platzi en vivo ---------- */
+
+const PLATZI_PROFILE_URL = "https://platzi.com/p/emanuelvalderrama234/";
+const PLATZI_CACHE_KEY = "portfolio-platzi-cache-v1";
+const PLATZI_CACHE_TTL_MS = 15 * 60 * 1000;
+const CERT_INITIAL_LIMIT = 13;
+
+let platziState = {
+  payload: null,
+  expanded: false,
+};
+
+const CERT_SCORE_RULES = [
+  [/\b(arquitectura|architecture|algoritm\w*|estructuras? de datos|data structures?|patrones? de diseno|design patterns?|microservicios?|microservices?|sistemas? distribuidos?)\b/, 62],
+  [/\b(backend|full[- ]?stack|devops|docker|kubernetes|aws|azure|gcp|cloud|ci\/cd|testing|pruebas unitarias|seguridad|ciberseguridad|cybersecurity|redes|linux)\b/, 56],
+  [/\b(bases? de datos|database|sql|postgresql|mysql|mongodb|redis|graphql|fastapi|django|flask|node\.?js|express|next\.?js|react|typescript|rust|golang|java|c\+\+)\b/, 52],
+  [/\b(machine learning|deep learning|redes neuronales|ciencia de datos|data science|forward deployed|nlp|agentes? de ia|rag)\b/, 52],
+  [/\b(python|javascript|programacion|programming|desarrollo web|frontend|apis?|rest|ingenier[ia]+|engineer)\b/, 40],
+  [/\b(git|github|terminal|linea de comandos|bash|shell)\b/, 36],
+  [/\b(prompt engineering|antigravity|vibe coding|ai studio|llm|gemini)\b/, 34],
+  [/\b(matematicas?|math|calculo|algebra|estadistica|probabilidad|logica)\b/, 28],
+  [/\b(html|css|tailwind|sass|figma|ui|ux|diseno)\b/, 26],
+  [/\b(inteligencia artificial)\b/, 14],
+  [/\b(productividad|liderazgo|comunicacion|marketing|emprendimiento|excel)\b/, 10],
+  [/\b(finanzas personales|finanzas)\b/, -2],
+  [/\b(ingles|english)\b/, 6],
+  [/\bc2\b/, 14],
+  [/\bc1\b/, 12],
+  [/\bb2\b/, 9],
+  [/\bb1\b/, 6],
+  [/\ba2\b/, 3],
+  [/\ba1\b/, 1],
+  [/\b(avanzad[oa]|advanced|profesional|professional|expert[oa]|master|escalable|produccion|complej[oa])\b/, 16],
+  [/\b(intermedi[oa]|intermediate|practic[oa]|practical|aplicad[oa])\b/, 8],
+  [/\b(basic[oa]|basic|principiante|desde cero|verbo to be|introduccion)\b/, -5],
+];
+
+function scorePlatziCertificate(cert) {
+  let score = cert?.featured === true ? 1000 : 0;
+  if (typeof cert?.priority === "number" && Number.isFinite(cert.priority)) {
+    score += cert.priority;
+  }
+
+  const normalized = String(cert?.name || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  for (const [pattern, weight] of CERT_SCORE_RULES) {
+    if (pattern.test(normalized)) {
+      score += weight;
+    }
+  }
+
+  return score;
+}
+
+function sortPlatziCertificates(certs) {
+  return [...certs].sort((a, b) => {
+    const scoreDiff = scorePlatziCertificate(b) - scorePlatziCertificate(a);
+    if (scoreDiff !== 0) return scoreDiff;
+
+    const dateA = String(a?.date || "");
+    const dateB = String(b?.date || "");
+    if (dateB !== dateA) return dateB.localeCompare(dateA);
+
+    return String(a?.name || "").localeCompare(String(b?.name || ""));
+  });
+}
+
+function sanitizePlatziUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return PLATZI_PROFILE_URL;
+  try {
+    const parsed = new URL(rawUrl);
+    if (
+      parsed.protocol === "https:" &&
+      (parsed.hostname === "platzi.com" || parsed.hostname.endsWith(".platzi.com"))
+    ) {
+      return parsed.toString();
+    }
+  } catch {
+    /* URL inválida: se usa el perfil por defecto */
+  }
+  return PLATZI_PROFILE_URL;
+}
+
+function getStoredPlatziCache() {
+  try {
+    const raw = localStorage.getItem(PLATZI_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.data) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function storePlatziCache(data) {
+  try {
+    localStorage.setItem(
+      PLATZI_CACHE_KEY,
+      JSON.stringify({
+        savedAt: Date.now(),
+        data,
+      })
+    );
+  } catch {
+    /* localStorage puede estar bloqueado; el sitio sigue funcionando. */
+  }
+}
+
+function extractStaticPlatziFallback() {
+  const certsGrid = document.getElementById("certs-grid");
+  if (!certsGrid) return null;
+
+  const cards = Array.from(certsGrid.querySelectorAll(".cert-card"));
+  if (cards.length === 0) return null;
+
+  const certificates = cards
+    .map((card) => {
+      const name = card.querySelector(".cert-title")?.textContent?.trim() || "";
+      const date = card.querySelector("[data-cert-date]")?.getAttribute("datetime") || "";
+      const year = card.querySelector(".cert-year")?.textContent?.trim() || date.slice(0, 4);
+      const url = card.querySelector(".cert-link")?.getAttribute("href") || PLATZI_PROFILE_URL;
+      return { name, url, date, year };
+    })
+    .filter((c) => c.name && c.date);
+
+  const routesEl = document.getElementById("platzi-routes-count");
+  const learningPathsCount = Number.parseInt(routesEl?.textContent || "0", 10) || 0;
+
+  return {
+    source: PLATZI_PROFILE_URL,
+    count: certificates.length,
+    learning_paths_count: learningPathsCount,
+    certificates,
+  };
+}
+
+function renderPlatziData(payload) {
+  const rawCerts = Array.isArray(payload?.certificates) ? payload.certificates : [];
+  if (rawCerts.length === 0) return;
+
+  platziState.payload = payload;
+
+  const sortedCerts = sortPlatziCertificates(rawCerts);
+  const totalCount = sortedCerts.length;
+  const hasOverflow = totalCount > CERT_INITIAL_LIMIT;
+  const visibleCerts =
+    hasOverflow && !platziState.expanded
+      ? sortedCerts.slice(0, CERT_INITIAL_LIMIT)
+      : sortedCerts;
+
+  const lang = root.lang === "en" ? "en" : "es";
+  const dictionary = translations[lang] || translations.es;
+
+  const platziCountEl = document.getElementById("platzi-count");
+  if (platziCountEl) {
+    platziCountEl.textContent = String(totalCount).padStart(2, "0");
+  }
+
+  const parsedRoutes = Number(payload?.learning_paths_count);
+  const learningPathsCount = Number.isFinite(parsedRoutes) ? Math.max(0, parsedRoutes) : 0;
+
+  const routesCountEl = document.getElementById("platzi-routes-count");
+  if (routesCountEl) {
+    routesCountEl.textContent = String(learningPathsCount).padStart(2, "0");
+  }
+
+  const routesStatusEl = document.getElementById("routes-status");
+  if (routesStatusEl) {
+    routesStatusEl.textContent =
+      learningPathsCount > 0
+        ? dictionary["routes.completed"]
+        : dictionary["routes.empty"];
+  }
+
+  const rankNoteEl = document.getElementById("certs-rank-note");
+  if (rankNoteEl) {
+    rankNoteEl.hidden = false;
+    rankNoteEl.classList.add("is-visible");
+    if (hasOverflow && !platziState.expanded) {
+      rankNoteEl.textContent = dictionary["certs.rankTop"]
+        .replace("{shown}", String(visibleCerts.length))
+        .replace("{total}", String(totalCount));
+    } else {
+      rankNoteEl.textContent = dictionary["certs.rankAll"].replace(
+        "{total}",
+        String(totalCount)
+      );
+    }
+  }
+
+  const certsActionsEl = document.getElementById("certs-actions");
+  const certsToggleBtn = document.getElementById("certs-toggle");
+  if (certsActionsEl && certsToggleBtn) {
+    certsActionsEl.hidden = !hasOverflow;
+    if (hasOverflow) {
+      const remaining = totalCount - CERT_INITIAL_LIMIT;
+      certsToggleBtn.setAttribute("aria-expanded", String(platziState.expanded));
+      const labelEl = certsToggleBtn.querySelector(".certs-toggle-label");
+      if (labelEl) {
+        if (platziState.expanded) {
+          labelEl.textContent = dictionary["certs.showLess"].replace(
+            "{limit}",
+            String(CERT_INITIAL_LIMIT)
+          );
+        } else if (remaining === 1) {
+          labelEl.textContent = dictionary["certs.showMoreSingle"];
+        } else {
+          labelEl.textContent = dictionary["certs.showMore"].replace(
+            "{count}",
+            String(remaining)
+          );
+        }
+      }
+    }
+  }
+
+  const certsGrid = document.getElementById("certs-grid");
+  if (!certsGrid) return;
+
+  const fragment = document.createDocumentFragment();
+
+  visibleCerts.forEach((cert, index) => {
+    const name = String(cert?.name || "").trim();
+    const date = String(cert?.date || "").trim();
+    const year = String(cert?.year || date.slice(0, 4)).trim();
+    if (!name || !date) return;
+
+    const card = document.createElement("article");
+    card.className = "cert-card reveal is-visible";
+    const delayStep = index % 3;
+    if (delayStep > 0) {
+      card.style.setProperty("--delay", `${(delayStep * 0.06).toFixed(2)}s`);
+    }
+
+    const head = document.createElement("div");
+    head.className = "cert-head";
+
+    const badge = document.createElement("span");
+    badge.className = "cert-badge";
+    badge.textContent = "Platzi";
+
+    const yearEl = document.createElement("span");
+    yearEl.className = "cert-year";
+    yearEl.textContent = year;
+
+    head.append(badge, yearEl);
+
+    const title = document.createElement("h3");
+    title.className = "cert-title";
+    title.textContent = name;
+
+    const meta = document.createElement("p");
+    meta.className = "cert-meta";
+
+    const approvedSpan = document.createElement("span");
+    approvedSpan.setAttribute("data-i18n", "certs.approved");
+    approvedSpan.textContent = dictionary["certs.approved"];
+
+    const timeEl = document.createElement("time");
+    timeEl.setAttribute("datetime", date);
+    timeEl.setAttribute("data-cert-date", "");
+    timeEl.textContent = date;
+
+    meta.append(approvedSpan, " ", timeEl);
+
+    const link = document.createElement("a");
+    link.className = "cert-link";
+    link.href = sanitizePlatziUrl(cert?.url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const linkLabel = document.createElement("span");
+    linkLabel.setAttribute("data-i18n", "certs.view");
+    linkLabel.textContent = dictionary["certs.view"];
+
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+
+    link.append(linkLabel, arrow);
+    card.append(head, title, meta, link);
+    fragment.appendChild(card);
+  });
+
+  if (fragment.childElementCount > 0) {
+    certsGrid.replaceChildren(fragment);
+    localizeCertificateDates(lang);
+  }
+}
+
+async function loadPlatziCertificates() {
+  const staticFallback = extractStaticPlatziFallback();
+  const cached = getStoredPlatziCache();
+  const isFresh =
+    cached && typeof cached.savedAt === "number" && Date.now() - cached.savedAt < PLATZI_CACHE_TTL_MS;
+
+  if (isFresh && Array.isArray(cached.data?.certificates) && cached.data.certificates.length > 0) {
+    renderPlatziData(cached.data);
+    return;
+  }
+
+  let payload = null;
+
+  try {
+    const apiRes = await fetch("/api/platzi", { headers: { Accept: "application/json" } });
+    if (apiRes.ok) {
+      payload = await apiRes.json();
+    }
+  } catch {
+    /* Si no hay backend disponible, se intenta leer el JSON local de respaldo. */
+  }
+
+  if (!Array.isArray(payload?.certificates) || payload.certificates.length === 0) {
+    try {
+      const localRes = await fetch("data/certificates.json", {
+        headers: { Accept: "application/json" },
+      });
+      if (localRes.ok) {
+        payload = await localRes.json();
+      }
+    } catch {
+      /* Se mantienen los certificados estáticos renderizados en el HTML. */
+    }
+  }
+
+  if (Array.isArray(payload?.certificates) && payload.certificates.length > 0) {
+    if (!payload.fallback) {
+      storePlatziCache(payload);
+    }
+    renderPlatziData(payload);
+    return;
+  }
+
+  if (Array.isArray(cached?.data?.certificates) && cached.data.certificates.length > 0) {
+    renderPlatziData(cached.data);
+    return;
+  }
+
+  if (staticFallback) {
+    renderPlatziData(staticFallback);
+  }
+}
+
+const certsToggleButton = document.getElementById("certs-toggle");
+if (certsToggleButton) {
+  certsToggleButton.addEventListener("click", () => {
+    platziState.expanded = !platziState.expanded;
+    if (platziState.payload) {
+      renderPlatziData(platziState.payload);
+    }
+  });
+}
+
+if (document.getElementById("certs-grid")) {
+  platziSectionReady = true;
+  loadPlatziCertificates();
+}
+

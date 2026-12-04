@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,7 +13,17 @@ const HOST = "0.0.0.0";
 const GITHUB_USERNAME = "EmmanuelValderrama";
 const GITHUB_CACHE_TTL_MS = 10 * 60 * 1000;
 
+const PLATZI_USERNAME = "emanuelvalderrama234";
+const PLATZI_PROFILE_URL = `https://platzi.com/p/${PLATZI_USERNAME}/`;
+const PLATZI_CACHE_TTL_MS = 30 * 60 * 1000;
+const PLATZI_DATA_PATH = path.join(__dirname, "data", "certificates.json");
+
 let githubCache = {
+  data: null,
+  expiresAt: 0,
+};
+
+let platziCache = {
   data: null,
   expiresAt: 0,
 };
@@ -167,6 +178,165 @@ app.get("/api/github", async (req, res) => {
       username: GITHUB_USERNAME,
       profileUrl: `https://github.com/${GITHUB_USERNAME}`,
     });
+  }
+});
+
+function sanitizePlatziUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return PLATZI_PROFILE_URL;
+  try {
+    const parsed = new URL(rawUrl);
+    if (
+      parsed.protocol === "https:" &&
+      (parsed.hostname === "platzi.com" || parsed.hostname.endsWith(".platzi.com"))
+    ) {
+      return parsed.toString();
+    }
+  } catch {
+    /* URL inválida: se usa el perfil por defecto */
+  }
+  return PLATZI_PROFILE_URL;
+}
+
+function extractPlatziFromHtml(htmlText) {
+  const scriptRegex = /<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let certificates = null;
+  let match;
+
+  while ((match = scriptRegex.exec(htmlText)) !== null) {
+    let data;
+    try {
+      data = JSON.parse(match[1]);
+    } catch {
+      continue;
+    }
+
+    if (data?.["@type"] !== "ProfilePage") continue;
+    const credentials = data?.mainEntity?.hasCredential;
+    if (!Array.isArray(credentials)) continue;
+
+    const seenUrls = new Set();
+    const parsed = [];
+
+    for (const cred of credentials) {
+      const name = String(cred?.name || "").trim();
+      const rawUrl = String(cred?.url || "").trim();
+      const date = String(cred?.dateCreated || "").trim();
+      if (!name || !rawUrl || !date) continue;
+
+      const url = sanitizePlatziUrl(rawUrl);
+      if (seenUrls.has(url)) continue;
+      seenUrls.add(url);
+
+      parsed.push({
+        name,
+        url,
+        date: date.slice(0, 10),
+        year: date.slice(0, 4),
+      });
+    }
+
+    parsed.sort((a, b) => {
+      if (b.date !== a.date) return b.date.localeCompare(a.date);
+      return b.name.localeCompare(a.name);
+    });
+
+    certificates = parsed;
+    break;
+  }
+
+  if (!certificates || certificates.length === 0) {
+    throw new Error("Platzi ProfilePage JSON-LD not found or empty");
+  }
+
+  const lpMatch = htmlText.match(
+    /data-qa=["']profile-stat-learning-paths["'][^>]*>\s*<span[^>]*>(\d+)<\/span>/i
+  );
+  const learningPathsCount = lpMatch ? Number.parseInt(lpMatch[1], 10) : 0;
+
+  return {
+    source: PLATZI_PROFILE_URL,
+    username: PLATZI_USERNAME,
+    count: certificates.length,
+    learning_paths_count: learningPathsCount,
+    certificates,
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
+async function loadPlatziFallback() {
+  const raw = await fs.readFile(PLATZI_DATA_PATH, "utf-8");
+  const parsed = JSON.parse(raw);
+  return {
+    ...parsed,
+    certificates: Array.isArray(parsed?.certificates)
+      ? parsed.certificates.map((c) => ({
+          name: String(c?.name || ""),
+          url: sanitizePlatziUrl(c?.url),
+          date: String(c?.date || ""),
+          year: String(c?.year || ""),
+        }))
+      : [],
+    cached: true,
+    fallback: true,
+  };
+}
+
+async function loadPlatziData(forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh && platziCache.data && now < platziCache.expiresAt) {
+    return { ...platziCache.data, cached: true };
+  }
+
+  const response = await fetch(PLATZI_PROFILE_URL, {
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+    },
+    signal: AbortSignal.timeout(10000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Platzi responded with ${response.status}`);
+  }
+
+  const htmlText = await response.text();
+  const payload = extractPlatziFromHtml(htmlText);
+
+  platziCache = {
+    data: payload,
+    expiresAt: now + PLATZI_CACHE_TTL_MS,
+  };
+
+  return { ...payload, cached: false };
+}
+
+app.get("/api/platzi", async (req, res) => {
+  const forceRefresh = req.query.refresh === "1";
+
+  try {
+    const data = await loadPlatziData(forceRefresh);
+    res.setHeader("Cache-Control", "public, max-age=120");
+    return res.json(data);
+  } catch {
+    if (platziCache.data) {
+      return res.json({
+        ...platziCache.data,
+        cached: true,
+        stale: true,
+      });
+    }
+    try {
+      const fallbackData = await loadPlatziFallback();
+      return res.json(fallbackData);
+    } catch {
+      return res.status(502).json({
+        error: "Platzi certificates temporarily unavailable",
+        username: PLATZI_USERNAME,
+        source: PLATZI_PROFILE_URL,
+      });
+    }
   }
 });
 
