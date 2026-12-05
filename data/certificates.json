@@ -1,12 +1,18 @@
 {
   "source": "https://platzi.com/p/emanuelvalderrama234/",
   "username": "emanuelvalderrama234",
-  "count": 10,
+  "count": 11,
   "learning_paths_count": 0,
   "certificates": [
     {
       "name": "Curso de Introducción al Rol de Forward Deployed Engineer",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/14433-course/diploma/detalle/",
+      "date": "2026-12-04",
+      "year": "2026"
+    },
+    {
+      "name": "Curso de Inglés Básico A2: Propuestas y Permisos",
+      "url": "https://platzi.com/p/emanuelvalderrama234/curso/12672-course/diploma/detalle/",
       "date": "2026-12-04",
       "year": "2026"
     },
