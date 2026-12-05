@@ -1,9 +1,27 @@
 {
   "source": "https://platzi.com/p/emanuelvalderrama234/",
   "username": "emanuelvalderrama234",
-  "count": 11,
+  "count": 12,
   "learning_paths_count": 0,
   "certificates": [
+    {
+      "name": "Curso de Jev AI",
+      "url": "https://platzi.com/p/emanuelvalderrama234/curso/14050-course/diploma/detalle/",
+      "date": "2026-12-05",
+      "year": "2026"
+    },
+    {
+      "name": "Curso de Herramientas de AI para Developers",
+      "url": "https://platzi.com/p/emanuelvalderrama234/curso/12852-course/diploma/detalle/",
+      "date": "2026-12-05",
+      "year": "2026"
+    },
+    {
+      "name": "Curso Gratis de Estrategias para Aprender Inglés en Línea",
+      "url": "https://platzi.com/p/emanuelvalderrama234/curso/12290-course/diploma/detalle/",
+      "date": "2026-12-05",
+      "year": "2026"
+    },
     {
       "name": "Curso de Introducción al Rol de Forward Deployed Engineer",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/14433-course/diploma/detalle/",
@@ -56,18 +74,6 @@
       "name": "Curso de Fundamentos de Matemáticas",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/12164-course/diploma/detalle/",
       "date": "2026-11-15",
-      "year": "2026"
-    },
-    {
-      "name": "Curso de Finanzas Personales con Inteligencia Artificial",
-      "url": "https://platzi.com/p/emanuelvalderrama234/curso/13840-course/diploma/detalle/",
-      "date": "2026-11-15",
-      "year": "2026"
-    },
-    {
-      "name": "Curso de Inglés Básico A1: Verbo To Be",
-      "url": "https://platzi.com/p/emanuelvalderrama234/curso/11944-course/diploma/detalle/",
-      "date": "2026-11-14",
       "year": "2026"
     }
   ]
