@@ -5,6 +5,12 @@
   "learning_paths_count": 0,
   "certificates": [
     {
+      "name": "Curso de Fundamentos de Agentes con IA",
+      "url": "https://platzi.com/p/emanuelvalderrama234/curso/14166-course/diploma/detalle/",
+      "date": "2026-12-11",
+      "year": "2026"
+    },
+    {
       "name": "Curso de Gemini",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/13739-course/diploma/detalle/",
       "date": "2026-12-10",
@@ -68,12 +74,6 @@
       "name": "Curso de Inglés Básico A2: Adverbios y Expresiones de Tiempo",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/12671-course/diploma/detalle/",
       "date": "2026-11-28",
-      "year": "2026"
-    },
-    {
-      "name": "Curso de Vibe Coding con Google AI Studio",
-      "url": "https://platzi.com/p/emanuelvalderrama234/curso/13091-course/diploma/detalle/",
-      "date": "2026-11-19",
       "year": "2026"
     }
   ]
