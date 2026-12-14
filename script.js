@@ -8,8 +8,8 @@
 
 const translations = {
   es: {
-    "meta.title": "Emmanuel Valderrama — Desarrollador Full-Stack",
-    "meta.description": "Portfolio de Emmanuel Valderrama, desarrollador full-stack. Proyectos, certificados de Platzi y contacto.",
+    "meta.title": "Emmanuel Valderrama — Desarrollador Web Junior",
+    "meta.description": "Portafolio de Emmanuel Valderrama, desarrollador web junior. Proyectos reales en GitHub, certificados de Platzi y contacto.",
 
     "site.name": "Emmanuel Valderrama",
     "site.logo": "Emmanuel",
@@ -33,7 +33,6 @@ const translations = {
 
     "hero.kicker": "Hola, soy",
     "hero.role1": "Desarrollador",
-    "hero.role2": "Full-Stack",
     "hero.desc": "Construyo productos web de principio a fin: interfaces claras, código mantenible y detalles que se sienten bien. Actualmente busco mi primera oportunidad como desarrollador.",
     "hero.ctaProjects": "Ver proyectos",
     "hero.ctaContact": "Hablemos",
@@ -53,16 +52,20 @@ const translations = {
     "about.fact4": "Ganas de aprender",
 
     "projects.title": "Proyectos",
-    "projects.intro": "Una selección de lo que estoy construyendo. Cada proyecto es una excusa para aprender algo nuevo y dejarlo funcionando en producción.",
-    "projects.status": "Próximamente",
-    "projects.p1name": "Tu primer proyecto",
-    "projects.p1desc": "Una app que resuelve un problema real. Aquí contaré el reto, las decisiones técnicas y lo que aprendí construyéndola.",
-    "projects.p2name": "Tu segundo proyecto",
-    "projects.p2desc": "Un proyecto para poner a prueba el stack completo: interfaz, lógica, datos y despliegue. Muy pronto.",
-    "projects.p3name": "Tu próximo reto",
-    "projects.p3desc": "El siguiente experimento ya está en el horno. Este espacio está reservado para el próximo reto.",
-    "projects.soon": "En construcción",
-    "projects.note": "Más proyectos en camino.",
+    "projects.intro": "Proyectos reales que estoy construyendo y publicando en GitHub para resolver problemas concretos y seguir aprendiendo.",
+    "projects.statusLive": "En vivo",
+    "projects.statusRepo": "Publicado",
+    "projects.statusWip": "En progreso",
+    "projects.p1name": "Mi Benchmark de IA",
+    "projects.p1desc": "Benchmark personal de modelos de IA con ranking con incertidumbre, gráfico coste/puntuación, comparador y metodología reproducible.",
+    "projects.p2name": "Mi Comparador con OmniRouter",
+    "projects.p2desc": "Aplicación web en desarrollo para comparar modelos de lenguaje y probar flujos de enrutamiento desde un mismo lugar.",
+    "projects.p3name": "Mi Analizador de Ajedrez",
+    "projects.p3desc": "Herramienta en TypeScript para analizar rivales y patrones de juego en ajedrez. Repositorio público activo en GitHub.",
+    "projects.demo": "Ver demo",
+    "projects.code": "Ver código",
+    "projects.repo": "Ver repositorio",
+    "projects.note": "Más proyectos y experimentos en mi perfil.",
     "projects.github": "Ver mi GitHub",
 
     "routes.title": "Rutas completadas",
@@ -88,6 +91,8 @@ const translations = {
     "contact.title": "Hablemos",
     "contact.desc": "Tengo disponibilidad para prácticas, roles junior y proyectos freelance. Si tienes una idea o una vacante, mi bandeja de entrada está abierta.",
     "contact.emailLabel": "Escríbeme",
+    "contact.emailReveal": "Ver correo electrónico",
+    "contact.emailAction": "Abrir correo ↗",
     "contact.socialsTitle": "Encuéntrame en",
     "socials.aria": "Redes sociales",
 
@@ -112,6 +117,8 @@ const translations = {
     "github.emptyEvents": "No hay actividad pública reciente para graficar en este momento.",
     "github.emptyRepos": "No hay repositorios públicos para graficar en este momento.",
     "github.errorMsg": "No se pudo conectar con la API pública de GitHub en este momento. Puedes reintentar o abrir el perfil directamente.",
+    "github.rateLimitMsg": "GitHub alcanzó el límite temporal de peticiones públicas (60 req/h). Espera unos minutos o abre el perfil directamente.",
+    "github.offlineMsg": "Sin conexión o tiempo de espera agotado al consultar GitHub. Verifica tu red o reintenta.",
     "github.retry": "Reintentar",
     "github.reposCount": "repos públicos",
     "github.eventsCount": "eventos recientes",
@@ -150,8 +157,8 @@ const translations = {
   },
 
   en: {
-    "meta.title": "Emmanuel Valderrama — Full-Stack Developer",
-    "meta.description": "Portfolio of Emmanuel Valderrama, full-stack developer. Projects, Platzi certificates, and contact.",
+    "meta.title": "Emmanuel Valderrama — Junior Web Developer",
+    "meta.description": "Portfolio of Emmanuel Valderrama, junior web developer. Real GitHub projects, Platzi certificates, and contact.",
 
     "site.name": "Emmanuel Valderrama",
     "site.logo": "Emmanuel",
@@ -175,7 +182,6 @@ const translations = {
 
     "hero.kicker": "Hi, I'm",
     "hero.role1": "Developer",
-    "hero.role2": "Full-Stack",
     "hero.desc": "I build web products from start to finish: clear interfaces, maintainable code, and details that feel right. I'm currently looking for my first opportunity as a developer.",
     "hero.ctaProjects": "View projects",
     "hero.ctaContact": "Let's talk",
@@ -195,16 +201,20 @@ const translations = {
     "about.fact4": "Willingness to learn",
 
     "projects.title": "Projects",
-    "projects.intro": "A selection of what I'm building. Every project is an excuse to learn something new and ship it to production.",
-    "projects.status": "Coming soon",
-    "projects.p1name": "Your first project",
-    "projects.p1desc": "An app that solves a real problem. Here I'll share the challenge, the technical decisions, and what I learned building it.",
-    "projects.p2name": "Your second project",
-    "projects.p2desc": "A project to put the full stack to the test: interface, logic, data, and deployment. Coming soon.",
-    "projects.p3name": "Your next challenge",
-    "projects.p3desc": "The next experiment is already cooking. This space is reserved for the next challenge.",
-    "projects.soon": "In progress",
-    "projects.note": "More projects on the way.",
+    "projects.intro": "Real projects I'm building and publishing on GitHub to solve concrete problems and keep learning.",
+    "projects.statusLive": "Live",
+    "projects.statusRepo": "Published",
+    "projects.statusWip": "In progress",
+    "projects.p1name": "My AI Benchmark",
+    "projects.p1desc": "Personal AI model benchmark featuring uncertainty rankings, a cost-vs-score chart, model comparator, and reproducible methodology.",
+    "projects.p2name": "My OmniRouter Comparator",
+    "projects.p2desc": "Web app in development to compare language models and test routing workflows from a single place.",
+    "projects.p3name": "My Chess Analyzer",
+    "projects.p3desc": "TypeScript tool to analyze chess opponents and playing patterns. Active public repository on GitHub.",
+    "projects.demo": "Live demo",
+    "projects.code": "View code",
+    "projects.repo": "View repository",
+    "projects.note": "More projects and experiments on my profile.",
     "projects.github": "See my GitHub",
 
     "routes.title": "Completed learning paths",
@@ -230,6 +240,8 @@ const translations = {
     "contact.title": "Let's talk",
     "contact.desc": "I'm available for internships, junior roles, and freelance projects. If you have an idea or an opening, my inbox is open.",
     "contact.emailLabel": "Write to me",
+    "contact.emailReveal": "Reveal email",
+    "contact.emailAction": "Open email ↗",
     "contact.socialsTitle": "Find me on",
     "socials.aria": "Social links",
 
@@ -254,6 +266,8 @@ const translations = {
     "github.emptyEvents": "No recent public activity to chart right now.",
     "github.emptyRepos": "No public repositories to chart right now.",
     "github.errorMsg": "Could not reach the public GitHub API right now. You can retry or open the profile directly.",
+    "github.rateLimitMsg": "GitHub reached the public API rate limit (60 req/h). Please wait a few minutes or open the profile directly.",
+    "github.offlineMsg": "Offline or request timed out while reaching GitHub. Check your connection or retry.",
     "github.retry": "Retry",
     "github.reposCount": "public repos",
     "github.eventsCount": "recent events",
@@ -389,6 +403,9 @@ function setLanguage(lang, announce = false) {
   root.lang = lang;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const emailParent = element.closest("[data-email-link]");
+    if (emailParent?.dataset.emailRevealed === "true") return;
+
     const key = element.dataset.i18n;
     if (dictionary[key] !== undefined) {
       element.textContent = dictionary[key];
@@ -426,10 +443,16 @@ function setLanguage(lang, announce = false) {
   const ogTitle = document.querySelector('meta[property="og:title"]');
   const ogDescription = document.querySelector('meta[property="og:description"]');
   const ogLocale = document.querySelector('meta[property="og:locale"]');
+  const ogLocaleAlt = document.querySelector('meta[property="og:locale:alternate"]');
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  const twitterDescription = document.querySelector('meta[name="twitter:description"]');
 
   if (ogTitle) ogTitle.setAttribute("content", dictionary["meta.title"]);
   if (ogDescription) ogDescription.setAttribute("content", dictionary["meta.description"]);
-  if (ogLocale) ogLocale.setAttribute("content", lang === "es" ? "es_ES" : "en_US");
+  if (ogLocale) ogLocale.setAttribute("content", lang === "es" ? "es_CO" : "en_US");
+  if (ogLocaleAlt) ogLocaleAlt.setAttribute("content", lang === "es" ? "en_US" : "es_CO");
+  if (twitterTitle) twitterTitle.setAttribute("content", dictionary["meta.title"]);
+  if (twitterDescription) twitterDescription.setAttribute("content", dictionary["meta.description"]);
 
   langButtons.forEach((button) => {
     const isActive = button.dataset.lang === lang;
@@ -475,32 +498,62 @@ if (themeToggle) {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.getElementById("site-nav");
+const desktopQuery = window.matchMedia("(min-width: 821px)");
 
-function closeMenu() {
+function syncNavInert(isOpen) {
+  if (!siteNav) return;
+  siteNav.inert = !desktopQuery.matches && !isOpen;
+}
+
+function closeMenu(options = {}) {
+  const { returnFocus = false } = options;
   if (!siteNav || !menuToggle) return;
+
+  const wasOpen = siteNav.classList.contains("is-open");
   siteNav.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
   document.body.classList.remove("menu-open");
+  syncNavInert(false);
+
+  if (returnFocus && wasOpen) {
+    menuToggle.focus();
+  }
 }
 
 if (menuToggle && siteNav) {
+  syncNavInert(false);
+
   menuToggle.addEventListener("click", () => {
     const isOpen = siteNav.classList.toggle("is-open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     document.body.classList.toggle("menu-open", isOpen);
+    syncNavInert(isOpen);
+
+    if (isOpen) {
+      const firstNavLink = siteNav.querySelector("a:not([hidden])");
+      if (firstNavLink) firstNavLink.focus();
+    } else {
+      menuToggle.focus();
+    }
   });
 
   siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+    link.addEventListener("click", () => closeMenu({ returnFocus: false }));
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+      closeMenu({ returnFocus: true });
+    }
   });
 
-  const desktopQuery = window.matchMedia("(min-width: 821px)");
   const handleDesktopChange = (event) => {
-    if (event.matches) closeMenu();
+    if (event.matches) {
+      closeMenu({ returnFocus: false });
+      siteNav.inert = false;
+    } else {
+      syncNavInert(siteNav.classList.contains("is-open"));
+    }
   };
 
   if (desktopQuery.addEventListener) {
@@ -575,17 +628,68 @@ if ("IntersectionObserver" in window && sections.length > 0) {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
-/* ---------- Enlaces de ejemplo ---------- */
+/* ---------- Correo ensamblado bajo demanda (anti-scraping) ---------- */
 
-document.querySelectorAll("[data-placeholder-link]").forEach((link) => {
-  link.addEventListener("click", (event) => event.preventDefault());
+function decodeEmailAddress(link) {
+  try {
+    const user = atob(link.dataset.u || "");
+    const domain = atob(link.dataset.d || "");
+    if (!user || !domain || !domain.includes(".")) return null;
+    return `${user}@${domain}`;
+  } catch {
+    return null;
+  }
+}
+
+document.querySelectorAll("[data-email-link]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const email = decodeEmailAddress(link);
+    if (!email) return;
+
+    link.href = `mailto:${email}`;
+    link.dataset.emailRevealed = "true";
+
+    const textEl = link.querySelector("[data-email-text]");
+    if (textEl) {
+      textEl.textContent = link.id === "social-email-link" ? `${email} ↗` : email;
+    }
+  });
 });
+
+/* ---------- Contadores de hechos (ocultar valores en 0) ---------- */
+
+function syncProjectsFactCounter() {
+  const factProjectsItem = document.getElementById("fact-projects-item");
+  const projectsCountEl = document.getElementById("projects-count");
+  const visibleProjects = document.querySelectorAll(".projects-grid .project-card:not([hidden])").length;
+
+  if (projectsCountEl) {
+    projectsCountEl.textContent = String(visibleProjects).padStart(2, "0");
+  }
+  if (factProjectsItem) {
+    factProjectsItem.hidden = visibleProjects === 0;
+  }
+}
+
+syncProjectsFactCounter();
 
 /* ---------- Año del footer ---------- */
 
 const yearElement = document.getElementById("year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
+}
+
+/* ---------- Peticiones con timeout ---------- */
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timerId = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    window.clearTimeout(timerId);
+  }
 }
 
 /* ---------- Actividad en vivo de GitHub ---------- */
@@ -606,7 +710,7 @@ const githubUpdatedNote = document.getElementById("github-updated-note");
 
 let githubState = {
   data: null,
-  error: false,
+  errorType: null,
   loading: false,
   stale: false,
 };
@@ -617,6 +721,47 @@ function createSvgEl(tag, attrs = {}) {
     el.setAttribute(key, String(value));
   });
   return el;
+}
+
+function toneClassForColor(colorVar) {
+  switch (colorVar) {
+    case "var(--acid)":
+      return "tone-acid";
+    case "var(--platzi)":
+      return "tone-platzi";
+    case "var(--hot)":
+      return "tone-hot";
+    case "var(--muted)":
+      return "tone-muted";
+    default:
+      return "tone-blue";
+  }
+}
+
+function createHorizontalBarTrack(percent, toneClass) {
+  const track = document.createElement("div");
+  track.className = "github-hbar-track";
+
+  const safePct = Math.max(4, Math.min(100, Number(percent) || 0));
+  const barSvg = createSvgEl("svg", {
+    class: "github-hbar-svg",
+    viewBox: "0 0 100 12",
+    preserveAspectRatio: "none",
+    "aria-hidden": "true",
+  });
+
+  barSvg.appendChild(
+    createSvgEl("rect", {
+      x: "0",
+      y: "0",
+      width: String(safePct),
+      height: "12",
+      class: toneClass,
+    })
+  );
+
+  track.appendChild(barSvg);
+  return track;
 }
 
 function sanitizeGithubUrl(rawUrl) {
@@ -635,14 +780,89 @@ function sanitizeGithubUrl(rawUrl) {
   return `https://github.com/${GITHUB_USERNAME}`;
 }
 
+function isValidGithubPayload(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+  if (typeof data.username !== "string") return false;
+  if (!data.profile || typeof data.profile !== "object" || Array.isArray(data.profile)) return false;
+  if (!Array.isArray(data.events) || !Array.isArray(data.repos)) return false;
+
+  const eventsOk = data.events.every(
+    (event) =>
+      event &&
+      typeof event === "object" &&
+      typeof event.type === "string" &&
+      typeof event.repoName === "string"
+  );
+  const reposOk = data.repos.every(
+    (repo) => repo && typeof repo === "object" && typeof repo.name === "string"
+  );
+
+  return eventsOk && reposOk;
+}
+
+function sanitizeGithubPayload(data) {
+  return {
+    username: GITHUB_USERNAME,
+    profile: {
+      url: sanitizeGithubUrl(data.profile?.url),
+      publicRepos: Number.isFinite(Number(data.profile?.publicRepos))
+        ? Math.max(0, Number(data.profile.publicRepos))
+        : 0,
+      followers: Number.isFinite(Number(data.profile?.followers))
+        ? Math.max(0, Number(data.profile.followers))
+        : 0,
+    },
+    events: data.events.slice(0, 100).map((event) => ({
+      id: String(event.id || ""),
+      type: String(event.type || "Event"),
+      repoName: String(event.repoName || GITHUB_USERNAME),
+      repoUrl: sanitizeGithubUrl(event.repoUrl),
+      createdAt: String(event.createdAt || ""),
+      commitCount: Number.isFinite(Number(event.commitCount)) ? Math.max(0, Number(event.commitCount)) : 0,
+    })),
+    repos: data.repos.slice(0, 30).map((repo) => ({
+      id: Number.isFinite(Number(repo.id)) ? Number(repo.id) : 0,
+      name: String(repo.name || ""),
+      fullName: String(repo.fullName || ""),
+      description: typeof repo.description === "string" ? repo.description : "",
+      url: sanitizeGithubUrl(repo.url),
+      language: typeof repo.language === "string" ? repo.language : "",
+      size: Number.isFinite(Number(repo.size)) ? Math.max(0, Number(repo.size)) : 0,
+      stars: Number.isFinite(Number(repo.stars)) ? Math.max(0, Number(repo.stars)) : 0,
+      forks: Number.isFinite(Number(repo.forks)) ? Math.max(0, Number(repo.forks)) : 0,
+      updatedAt: String(repo.updatedAt || ""),
+    })),
+    fetchedAt: typeof data.fetchedAt === "string" ? data.fetchedAt : new Date().toISOString(),
+    stale: Boolean(data.stale),
+  };
+}
+
 function getStoredGithubCache() {
   try {
     const raw = localStorage.getItem(GITHUB_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || !parsed.data) return null;
-    return parsed;
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      Array.isArray(parsed) ||
+      typeof parsed.savedAt !== "number" ||
+      !Number.isFinite(parsed.savedAt) ||
+      !isValidGithubPayload(parsed.data)
+    ) {
+      localStorage.removeItem(GITHUB_CACHE_KEY);
+      return null;
+    }
+    return {
+      savedAt: parsed.savedAt,
+      data: sanitizeGithubPayload(parsed.data),
+    };
   } catch {
+    try {
+      localStorage.removeItem(GITHUB_CACHE_KEY);
+    } catch {
+      /* Ignora errores de almacenamiento bloqueado. */
+    }
     return null;
   }
 }
@@ -683,11 +903,11 @@ function formatRelativeTime(isoDate, lang) {
     return rtf.format(Math.round(diffDays / 365), "year");
   }
 
-  return date.toLocaleDateString(lang === "en" ? "en-US" : "es-ES");
+  return date.toLocaleDateString(lang === "en" ? "en-US" : "es-CO");
 }
 
 function formatShortDay(dateObj, lang) {
-  return dateObj.toLocaleDateString(lang === "en" ? "en-US" : "es-ES", {
+  return dateObj.toLocaleDateString(lang === "en" ? "en-US" : "es-CO", {
     month: "short",
     day: "numeric",
   });
@@ -746,13 +966,19 @@ function normalizeClientGithubPayload(profileRaw, eventsRaw, reposRaw) {
   };
 }
 
-function createGithubFallbackNode(dictionary) {
+function createGithubFallbackNode(dictionary, errorType) {
   const wrapper = document.createElement("div");
   wrapper.className = "github-state";
 
   const msg = document.createElement("p");
-  msg.style.margin = "0";
-  msg.textContent = dictionary["github.errorMsg"];
+  msg.className = "github-state-msg";
+  if (errorType === "rate_limit") {
+    msg.textContent = dictionary["github.rateLimitMsg"];
+  } else if (errorType === "offline") {
+    msg.textContent = dictionary["github.offlineMsg"];
+  } else {
+    msg.textContent = dictionary["github.errorMsg"];
+  }
 
   const actions = document.createElement("div");
   actions.className = "github-state-actions";
@@ -1076,8 +1302,7 @@ function buildDonutChartCard({ title, subtitle, centerValue, centerLabel, segmen
     label.className = "github-hbar-label";
 
     const swatch = document.createElement("span");
-    swatch.className = "github-swatch";
-    swatch.style.background = seg.color;
+    swatch.className = `github-swatch ${toneClassForColor(seg.color)}`;
 
     const text = document.createElement("span");
     text.textContent = seg.label;
@@ -1089,14 +1314,7 @@ function buildDonutChartCard({ title, subtitle, centerValue, centerLabel, segmen
 
     top.append(label, val);
 
-    const track = document.createElement("div");
-    track.className = "github-hbar-track";
-
-    const fill = document.createElement("div");
-    fill.className = "github-hbar-fill";
-    fill.style.width = `${Math.max(4, pct)}%`;
-    fill.style.background = seg.color;
-    track.appendChild(fill);
+    const track = createHorizontalBarTrack(pct, toneClassForColor(seg.color));
 
     item.append(top, track);
     legend.appendChild(item);
@@ -1124,8 +1342,7 @@ function buildHorizontalBarCard({ title, subtitle, readout, rows }) {
 
     if (row.color) {
       const swatch = document.createElement("span");
-      swatch.className = "github-swatch";
-      swatch.style.background = row.color;
+      swatch.className = `github-swatch ${toneClassForColor(row.color)}`;
       labelWrap.appendChild(swatch);
     }
 
@@ -1148,14 +1365,10 @@ function buildHorizontalBarCard({ title, subtitle, readout, rows }) {
 
     top.append(labelWrap, val);
 
-    const track = document.createElement("div");
-    track.className = "github-hbar-track";
-
-    const fill = document.createElement("div");
-    fill.className = "github-hbar-fill";
-    fill.style.width = `${Math.max(4, Math.min(100, row.percent))}%`;
-    fill.style.background = row.color || "var(--blue)";
-    track.appendChild(fill);
+    const track = createHorizontalBarTrack(
+      row.percent,
+      toneClassForColor(row.color || "var(--blue)")
+    );
 
     item.append(top, track);
     list.appendChild(item);
@@ -1195,9 +1408,13 @@ function renderGithubContent() {
     return;
   }
 
-  if (githubState.error && !githubState.data) {
-    githubActivityCharts.replaceChildren(createGithubFallbackNode(dictionary));
-    githubReposCharts.replaceChildren(createGithubFallbackNode(dictionary));
+  if (githubState.errorType && !githubState.data) {
+    githubActivityCharts.replaceChildren(
+      createGithubFallbackNode(dictionary, githubState.errorType)
+    );
+    githubReposCharts.replaceChildren(
+      createGithubFallbackNode(dictionary, githubState.errorType)
+    );
     if (githubStatsEl) githubStatsEl.textContent = "";
     return;
   }
@@ -1403,13 +1620,19 @@ async function fetchGithubDirect() {
   const headers = { Accept: "application/vnd.github+json" };
 
   const [profileRes, eventsRes, reposRes] = await Promise.all([
-    fetch(base, { headers }),
-    fetch(`${base}/events/public?per_page=100`, { headers }),
-    fetch(`${base}/repos?sort=updated&per_page=30`, { headers }),
+    fetchWithTimeout(base, { headers }, 8000),
+    fetchWithTimeout(`${base}/events/public?per_page=100`, { headers }, 8000),
+    fetchWithTimeout(`${base}/repos?sort=updated&per_page=30`, { headers }, 8000),
   ]);
 
-  if (!profileRes.ok || !eventsRes.ok || !reposRes.ok) {
-    throw new Error("GitHub public API error");
+  const responses = [profileRes, eventsRes, reposRes];
+  const failed = responses.find((res) => !res.ok);
+  if (failed) {
+    const isRateLimited = failed.status === 403 || failed.status === 429;
+    const apiErr = new Error(isRateLimited ? "GitHub rate limit" : "GitHub public API error");
+    apiErr.status = failed.status;
+    apiErr.code = isRateLimited ? "rate_limit" : "http_error";
+    throw apiErr;
   }
 
   const [profileRaw, eventsRaw, reposRaw] = await Promise.all([
@@ -1421,6 +1644,16 @@ async function fetchGithubDirect() {
   return normalizeClientGithubPayload(profileRaw, eventsRaw, reposRaw);
 }
 
+function classifyGithubError(error) {
+  if (error?.code === "rate_limit" || error?.status === 403 || error?.status === 429) {
+    return "rate_limit";
+  }
+  if (!navigator.onLine || error?.name === "AbortError" || error instanceof TypeError) {
+    return "offline";
+  }
+  return "generic";
+}
+
 async function loadGithubActivity(forceRefresh = false) {
   const cached = getStoredGithubCache();
   const isFresh =
@@ -1429,7 +1662,7 @@ async function loadGithubActivity(forceRefresh = false) {
   if (!forceRefresh && isFresh) {
     githubState = {
       data: cached.data,
-      error: false,
+      errorType: null,
       loading: false,
       stale: false,
     };
@@ -1440,16 +1673,23 @@ async function loadGithubActivity(forceRefresh = false) {
   githubState = {
     ...githubState,
     loading: true,
-    error: false,
+    errorType: null,
   };
   renderGithubContent();
 
   try {
     let payload = null;
     try {
-      const apiRes = await fetch(forceRefresh ? "/api/github?refresh=1" : "/api/github");
+      const apiRes = await fetchWithTimeout(
+        forceRefresh ? "/api/github?refresh=1" : "/api/github",
+        { headers: { Accept: "application/json" } },
+        8000
+      );
       if (apiRes.ok) {
-        payload = await apiRes.json();
+        const candidate = await apiRes.json();
+        if (isValidGithubPayload(candidate)) {
+          payload = sanitizeGithubPayload(candidate);
+        }
       }
     } catch {
       /* Si no existe backend (ej. GitHub Pages), consulta directamente la API pública. */
@@ -1462,22 +1702,22 @@ async function loadGithubActivity(forceRefresh = false) {
     storeGithubCache(payload);
     githubState = {
       data: payload,
-      error: false,
+      errorType: null,
       loading: false,
       stale: Boolean(payload.stale),
     };
-  } catch {
+  } catch (error) {
     if (cached?.data) {
       githubState = {
         data: cached.data,
-        error: false,
+        errorType: null,
         loading: false,
         stale: true,
       };
     } else {
       githubState = {
         data: null,
-        error: true,
+        errorType: classifyGithubError(error),
         loading: false,
         stale: false,
       };
@@ -1617,14 +1857,43 @@ function sanitizePlatziUrl(rawUrl) {
   return PLATZI_PROFILE_URL;
 }
 
+function isValidPlatziPayload(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+  if (!Array.isArray(data.certificates) || data.certificates.length === 0) return false;
+  return data.certificates.every(
+    (cert) =>
+      cert &&
+      typeof cert === "object" &&
+      typeof cert.name === "string" &&
+      cert.name.trim().length > 0 &&
+      typeof cert.date === "string" &&
+      cert.date.trim().length > 0
+  );
+}
+
 function getStoredPlatziCache() {
   try {
     const raw = localStorage.getItem(PLATZI_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || !parsed.data) return null;
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      Array.isArray(parsed) ||
+      typeof parsed.savedAt !== "number" ||
+      !Number.isFinite(parsed.savedAt) ||
+      !isValidPlatziPayload(parsed.data)
+    ) {
+      localStorage.removeItem(PLATZI_CACHE_KEY);
+      return null;
+    }
     return parsed;
   } catch {
+    try {
+      localStorage.removeItem(PLATZI_CACHE_KEY);
+    } catch {
+      /* Ignora errores de almacenamiento bloqueado. */
+    }
     return null;
   }
 }
@@ -1691,10 +1960,22 @@ function renderPlatziData(payload) {
   const platziCountEl = document.getElementById("platzi-count");
   if (platziCountEl) {
     platziCountEl.textContent = String(totalCount).padStart(2, "0");
+    if (platziCountEl.parentElement) {
+      platziCountEl.parentElement.hidden = totalCount === 0;
+    }
   }
 
   const parsedRoutes = Number(payload?.learning_paths_count);
   const learningPathsCount = Number.isFinite(parsedRoutes) ? Math.max(0, parsedRoutes) : 0;
+
+  const routesSection = document.getElementById("rutas");
+  const navRoutesLink = document.getElementById("nav-routes-link");
+  if (routesSection) {
+    routesSection.hidden = learningPathsCount === 0;
+  }
+  if (navRoutesLink) {
+    navRoutesLink.hidden = learningPathsCount === 0;
+  }
 
   const routesCountEl = document.getElementById("platzi-routes-count");
   if (routesCountEl) {
@@ -1763,11 +2044,11 @@ function renderPlatziData(payload) {
     if (!name || !date) return;
 
     const card = document.createElement("article");
-    card.className = "cert-card reveal is-visible";
     const delayStep = index % 3;
-    if (delayStep > 0) {
-      card.style.setProperty("--delay", `${(delayStep * 0.06).toFixed(2)}s`);
-    }
+    card.className =
+      delayStep > 0
+        ? `cert-card reveal is-visible delay-${delayStep}`
+        : "cert-card reveal is-visible";
 
     const head = document.createElement("div");
     head.className = "cert-head";
@@ -1831,7 +2112,7 @@ async function loadPlatziCertificates() {
   const isFresh =
     cached && typeof cached.savedAt === "number" && Date.now() - cached.savedAt < PLATZI_CACHE_TTL_MS;
 
-  if (isFresh && Array.isArray(cached.data?.certificates) && cached.data.certificates.length > 0) {
+  if (isFresh && isValidPlatziPayload(cached.data)) {
     renderPlatziData(cached.data);
     return;
   }
@@ -1839,28 +2120,40 @@ async function loadPlatziCertificates() {
   let payload = null;
 
   try {
-    const apiRes = await fetch("/api/platzi", { headers: { Accept: "application/json" } });
+    const apiRes = await fetchWithTimeout(
+      "/api/platzi",
+      { headers: { Accept: "application/json" } },
+      8000
+    );
     if (apiRes.ok) {
-      payload = await apiRes.json();
+      const candidate = await apiRes.json();
+      if (isValidPlatziPayload(candidate)) {
+        payload = candidate;
+      }
     }
   } catch {
     /* Si no hay backend disponible, se intenta leer el JSON local de respaldo. */
   }
 
-  if (!Array.isArray(payload?.certificates) || payload.certificates.length === 0) {
+  if (!isValidPlatziPayload(payload)) {
     try {
-      const localRes = await fetch("data/certificates.json", {
-        headers: { Accept: "application/json" },
-      });
+      const localRes = await fetchWithTimeout(
+        "data/certificates.json",
+        { headers: { Accept: "application/json" } },
+        8000
+      );
       if (localRes.ok) {
-        payload = await localRes.json();
+        const candidate = await localRes.json();
+        if (isValidPlatziPayload(candidate)) {
+          payload = candidate;
+        }
       }
     } catch {
       /* Se mantienen los certificados estáticos renderizados en el HTML. */
     }
   }
 
-  if (Array.isArray(payload?.certificates) && payload.certificates.length > 0) {
+  if (isValidPlatziPayload(payload)) {
     if (!payload.fallback) {
       storePlatziCache(payload);
     }
@@ -1868,7 +2161,7 @@ async function loadPlatziCertificates() {
     return;
   }
 
-  if (Array.isArray(cached?.data?.certificates) && cached.data.certificates.length > 0) {
+  if (isValidPlatziPayload(cached?.data)) {
     renderPlatziData(cached.data);
     return;
   }

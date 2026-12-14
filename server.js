@@ -145,9 +145,15 @@ const BLOCKED_PATHS = new Set([
   "/server.js",
   "/package.json",
   "/package-lock.json",
+  "/bun.lock",
+  "/walkthrough.md",
 ]);
 
 app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+
   if (
     BLOCKED_PATHS.has(req.path) ||
     req.path.startsWith("/scripts/") ||

@@ -27,6 +27,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 # ---------------------------------------------------------------------------
@@ -96,6 +97,18 @@ def fetch_html(url: str) -> str:
     raise RuntimeError(f"No se pudo descargar {url}: {last_error}")
 
 
+def sanitize_platzi_url(raw_url: str) -> str:
+    """Valida que la URL pertenezca a platzi.com sobre HTTPS."""
+    try:
+        parsed = urlparse(raw_url)
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme == "https" and (host == "platzi.com" or host.endswith(".platzi.com")):
+            return raw_url
+    except Exception:
+        pass
+    return PROFILE_URL
+
+
 def extract_certificates(html_text: str) -> list[dict[str, str]]:
     """Extrae los certificados del JSON-LD ProfilePage de Platzi."""
     blocks = re.findall(
@@ -124,11 +137,13 @@ def extract_certificates(html_text: str) -> list[dict[str, str]]:
 
         for credential in credentials:
             name = (credential.get("name") or "").strip()
-            url = (credential.get("url") or "").strip()
+            raw_url = (credential.get("url") or "").strip()
             date = (credential.get("dateCreated") or "").strip()
 
-            if not name or not url or not date:
+            if not name or not raw_url or not date:
                 continue
+
+            url = sanitize_platzi_url(raw_url)
             if url in seen_urls:
                 continue
 
@@ -165,8 +180,8 @@ def render_cards(certificates: list[dict[str, str]]) -> str:
     cards: list[str] = []
 
     for index, certificate in enumerate(certificates):
-        delay = (index % 3) * 0.06
-        style = f' style="--delay: {delay:.2f}s"' if delay else ""
+        delay_step = index % 3
+        delay_class = f" delay-{delay_step}" if delay_step else ""
 
         name = html.escape(certificate["name"])
         url = html.escape(certificate["url"], quote=True)
@@ -175,7 +190,7 @@ def render_cards(certificates: list[dict[str, str]]) -> str:
         date_label = html.escape(spanish_date(certificate["date"]))
 
         cards.append(
-            f'''          <article class="cert-card reveal"{style}>
+            f'''          <article class="cert-card reveal{delay_class}">
             <div class="cert-head">
               <span class="cert-badge">Platzi</span>
               <span class="cert-year">{year}</span>
@@ -223,6 +238,33 @@ def update_index(
         index_text,
         count=1,
     )
+
+    if learning_paths_count > 0:
+        index_text = re.sub(
+            r'(<section class="section routes-section" id="rutas")\s+hidden',
+            r"\1",
+            index_text,
+            count=1,
+        )
+        index_text = re.sub(
+            r'(<a href="#rutas" id="nav-routes-link"[^>]*?)\s+hidden',
+            r"\1",
+            index_text,
+            count=1,
+        )
+    else:
+        index_text = re.sub(
+            r'(<section class="section routes-section" id="rutas")(?!\s+hidden)',
+            r"\1 hidden",
+            index_text,
+            count=1,
+        )
+        index_text = re.sub(
+            r'(<a href="#rutas" id="nav-routes-link"[^>]*?)(?<!hidden)(>)',
+            r"\1 hidden\2",
+            index_text,
+            count=1,
+        )
 
     return index_text
 
