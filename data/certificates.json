@@ -5,6 +5,12 @@
   "learning_paths_count": 0,
   "certificates": [
     {
+      "name": "Curso de Comprensión Lectora: Retén lo que Aprendes",
+      "url": "https://platzi.com/p/emanuelvalderrama234/curso/3571-course/diploma/detalle/",
+      "date": "2026-12-14",
+      "year": "2026"
+    },
+    {
       "name": "Curso de Google Workspace con Gemini",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/14451-course/diploma/detalle/",
       "date": "2026-12-12",
@@ -68,12 +74,6 @@
       "name": "Curso de Git y GitHub",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/11059-course/diploma/detalle/",
       "date": "2026-12-02",
-      "year": "2026"
-    },
-    {
-      "name": "Curso de Antigravity 2.0",
-      "url": "https://platzi.com/p/emanuelvalderrama234/curso/13803-course/diploma/detalle/",
-      "date": "2026-11-30",
       "year": "2026"
     }
   ]
