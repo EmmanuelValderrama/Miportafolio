@@ -5,6 +5,12 @@
   "learning_paths_count": 0,
   "certificates": [
     {
+      "name": "Curso de Introducción a Ciberseguridad: Prevención de Ataques Informáticos",
+      "url": "https://platzi.com/p/emanuelvalderrama234/curso/8850-course/diploma/detalle/",
+      "date": "2026-12-16",
+      "year": "2026"
+    },
+    {
       "name": "Curso de Comprensión Lectora: Retén lo que Aprendes",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/3571-course/diploma/detalle/",
       "date": "2026-12-14",
@@ -68,12 +74,6 @@
       "name": "Curso de Inglés Básico A2: Propuestas y Permisos",
       "url": "https://platzi.com/p/emanuelvalderrama234/curso/12672-course/diploma/detalle/",
       "date": "2026-12-04",
-      "year": "2026"
-    },
-    {
-      "name": "Curso de Git y GitHub",
-      "url": "https://platzi.com/p/emanuelvalderrama234/curso/11059-course/diploma/detalle/",
-      "date": "2026-12-02",
       "year": "2026"
     }
   ]
