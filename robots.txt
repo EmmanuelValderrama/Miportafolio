@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://emmanuelvalderrama.github.io/Miportafolio/sitemap.xml
