@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulso · Entrenador de mecanografía</title>
+  <meta name="description" content="Aprende mecanografía en español con 35 lecciones progresivas, teclado virtual, estadísticas y modo de textos libres. Funciona sin conexión y guarda tu progreso en el navegador.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1d18'/%3E%3Cpath d='M14 34h10l5-13 9 24 6-16h7' fill='none' stroke='%23ff6b45' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    /* Aplica el tema guardado antes de pintar para evitar destellos */
+    (function () {
+      try {
+        var raw = localStorage.getItem('pulso.typing.v1');
+        var pref = raw ? (JSON.parse(raw).settings || {}).theme : 'auto';
+        var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) { /* sin almacenamiento o JSON inválido: se queda el tema claro */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/lessons.js"></script>
+  <script defer src="data/samples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-view="home">
+
+  <!-- Sprite de iconos -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 5M21 9l-5 5"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5"/></symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h4"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M4 4v4h4M20 20v-4h-4"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="app-shell">
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <button class="brand" type="button" data-nav="home" aria-label="Pulso, ir a la pantalla de inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="24" rx="7" fill="currentColor"/><path d="M7 18h4.5l2.2-6 4 12 2.6-8H25" fill="none" stroke="var(--brand-pulse)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">pulso<span class="brand-dot">.</span></span>
+        </button>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button class="nav-link is-active" type="button" data-nav="home">
+            <svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Lecciones</span>
+          </button>
+          <button class="nav-link" type="button" data-nav="free" id="nav-free">
+            <svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg><span>Textos libres</span><span class="nav-lock" id="nav-free-lock" aria-label="Bloqueado"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg></span>
+          </button>
+          <button class="nav-link" type="button" data-nav="stats">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg><span>Estadísticas</span>
+          </button>
+          <button class="nav-link" type="button" data-nav="settings">
+            <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Ajustes</span>
+          </button>
+        </nav>
+
+        <div class="header-tools">
+          <button class="icon-btn" type="button" id="sound-toggle" aria-pressed="true" aria-label="Sonido activado. Pulsa para silenciar." title="Sonido">
+            <svg class="icon icon-sound-on" aria-hidden="true"><use href="#icon-volume"/></svg>
+            <svg class="icon icon-sound-off" aria-hidden="true"><use href="#icon-mute"/></svg>
+          </button>
+          <button class="icon-btn" type="button" id="theme-toggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
+            <svg class="icon icon-theme-sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+            <svg class="icon icon-theme-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-notice" id="mobile-notice" role="note" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-keyboard"/></svg>
+      <p><strong>Estás en una pantalla pequeña.</strong> Pulso está pensado para practicar con un teclado físico de escritorio. Puedes explorar la app, pero la experiencia mejora mucho con teclado.</p>
+      <button class="icon-btn icon-btn-sm" type="button" id="mobile-notice-close" aria-label="Cerrar aviso"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+    </div>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ══════════════ INICIO ══════════════ -->
+      <section class="view" id="view-home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Entrenador de mecanografía · 35 lecciones</p>
+            <h1 id="home-title">Escribe sin mirar.<br><em>Con ritmo y precisión.</em></h1>
+            <p class="lede">Un plan progresivo desde la fila base hasta párrafos completos, con teclado guía y estadísticas reales. Sin cuentas ni servidores: tu progreso vive en este navegador.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button" id="continue-btn">
+                <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+                <span id="continue-btn-label">Empezar la lección 1</span>
+              </button>
+              <button class="btn btn-ghost" type="button" data-nav="stats">Ver estadísticas</button>
+            </div>
+            <p class="hero-note"><strong>PPS</strong> = palabras por segundo · 1 palabra = 5 caracteres · <strong>PPM</strong> = PPS × 60</p>
+          </div>
+
+          <aside class="hero-card card" aria-label="Resumen de tu progreso">
+            <div class="ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="progress-ring">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg" cx="60" cy="60" r="52" id="home-ring"/>
+              </svg>
+              <div class="ring-label"><strong id="home-progress-pct">0%</strong><span>del plan</span></div>
+            </div>
+            <div class="hero-card-body">
+              <p class="label">TU PROGRESO</p>
+              <p class="hero-progress-text" id="home-progress-text">0 de 35 lecciones completadas</p>
+              <div class="hero-mini">
+                <div><span>Mejor PPS</span><strong id="home-best-pps">—</strong></div>
+                <div><span>Precisión media</span><strong id="home-avg-acc">—</strong></div>
+                <div><span>Racha actual</span><strong id="home-streak">0</strong></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="unlock-banner" id="free-unlocked-banner" hidden>
+          <div class="unlock-icon" aria-hidden="true"><svg class="icon"><use href="#icon-sparkles"/></svg></div>
+          <div>
+            <h2>¡Plan completado! Ya tienes acceso a Textos libres</h2>
+            <p>Practica con tus propios artículos, apuntes o código fuente, con biblioteca local y fragmentos para retomar donde lo dejaste.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-nav="free">Ir a Textos libres</button>
+        </div>
+
+        <section class="plan" aria-labelledby="plan-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Mapa de aprendizaje</p>
+              <h2 id="plan-title">Plan de lecciones</h2>
+            </div>
+            <div class="legend" aria-label="Leyenda de estados">
+              <span class="legend-item"><span class="legend-dot is-done"></span>Completada</span>
+              <span class="legend-item"><span class="legend-dot is-open"></span>Disponible</span>
+              <span class="legend-item"><span class="legend-dot is-locked"></span>Bloqueada</span>
+              <span class="legend-item legend-stars">★ 90% · ★★ 95% + 0,35 PPS · ★★★ 98% + 0,50 PPS</span>
+            </div>
+          </div>
+          <div id="lesson-map" class="lesson-map"></div>
+        </section>
+      </section>
+
+      <!-- ══════════════ TEXTOS LIBRES ══════════════ -->
+      <section class="view" id="view-free" aria-labelledby="free-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Modo libre</p>
+          <h1 id="free-title">Textos libres</h1>
+          <p class="lede" id="free-lede">Carga cualquier texto o código, guárdalo en tu biblioteca local y practica por fragmentos. Se desbloquea al completar las 35 lecciones del plan.</p>
+        </header>
+
+        <div class="card locked-panel" id="free-locked" hidden>
+          <div class="locked-icon" aria-hidden="true"><svg class="icon"><use href="#icon-lock"/></svg></div>
+          <h2>Textos libres está bloqueado</h2>
+          <p>Completa todas las lecciones del plan con al menos un 90% de precisión para desbloquearlo. Te faltan <strong id="free-locked-count">35</strong> lecciones.</p>
+          <div class="progress-track progress-track-lg" role="progressbar" aria-label="Progreso del plan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="free-locked-bar"><div class="progress-fill" id="free-locked-fill"></div></div>
+          <button class="btn btn-primary" type="button" id="free-locked-continue">Continuar con la siguiente lección</button>
+        </div>
+
+        <div id="free-content" hidden>
+          <div class="free-layout">
+            <section class="card editor-panel" aria-labelledby="editor-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="editor-title">Cargar un texto</h2>
+                  <p class="field-hint" id="editor-subtitle">Pega, sube o enlaza un texto para practicarlo.</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button" id="editor-cancel" hidden>Cancelar edición</button>
+              </div>
+
+              <div class="source-tabs" role="tablist" aria-label="Origen del texto">
+                <button class="source-tab is-active" type="button" role="tab" id="tab-paste" aria-selected="true" aria-controls="source-paste" data-source="paste">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>Pegar
+                </button>
+                <button class="source-tab" type="button" role="tab" id="tab-file" aria-selected="false" aria-controls="source-file" data-source="file" tabindex="-1">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>Archivo
+                </button>
+                <button class="source-tab" type="button" role="tab" id="tab-url" aria-selected="false" aria-controls="source-url" data-source="url" tabindex="-1">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg>URL
+                </button>
+              </div>
+
+              <div class="source-panel" id="source-paste" role="tabpanel" aria-labelledby="tab-paste">
+                <label class="sr-only" for="free-text">Texto para practicar</label>
+                <textarea id="free-text" class="text-input text-area" rows="11" placeholder="Pega aquí un artículo, un capítulo, apuntes, código fuente…" spellcheck="false"></textarea>
+              </div>
+
+              <div class="source-panel" id="source-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+                <label class="dropzone" id="dropzone" for="free-file">
+                  <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-upload"/></svg>
+                  <strong>Arrastra un archivo aquí o haz clic para elegirlo</strong>
+                  <span>Texto (.txt, .md) o código (.py, .js, .html, .css, .java, .c, .cpp, .json, .sql…) · máx. 300 KB</span>
+                  <input type="file" id="free-file" accept=".txt,.md,.markdown,.py,.js,.mjs,.ts,.tsx,.jsx,.html,.htm,.css,.scss,.java,.c,.h,.cpp,.hpp,.cs,.json,.xml,.sql,.sh,.rb,.go,.rs,.php,.yml,.yaml,.csv,.log,text/plain" hidden>
+                </label>
+                <p class="field-hint" id="file-status" role="status"></p>
+              </div>
+
+              <div class="source-panel" id="source-url" role="tabpanel" aria-labelledby="tab-url" hidden>
+                <label for="free-url">Dirección de un texto público</label>
+                <div class="input-row">
+                  <input type="url" id="free-url" class="text-input" placeholder="https://raw.githubusercontent.com/…/texto.txt" spellcheck="false" autocomplete="off">
+                  <button class="btn btn-secondary" type="button" id="free-url-load">Cargar</button>
+                </div>
+                <p class="field-hint">Algunos sitios bloquean la lectura desde el navegador por CORS. Si falla, copia el texto y pégalo en la pestaña «Pegar».</p>
+                <p class="field-hint url-status" id="url-status" role="status"></p>
+              </div>
+
+              <div class="editor-meta">
+                <div class="field">
+                  <label for="free-name">Nombre del texto</label>
+                  <input type="text" id="free-name" class="text-input" maxlength="80" placeholder="Mi texto sin título" autocomplete="off">
+                </div>
+                <div class="editor-count" id="free-count">0 caracteres · 0 palabras</div>
+              </div>
+
+              <div class="editor-actions">
+                <button class="btn btn-primary" type="button" id="free-practice">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Practicar
+                </button>
+                <button class="btn btn-secondary" type="button" id="free-save">Guardar en biblioteca</button>
+                <span class="field-hint" id="free-edit-note" hidden>Editando un texto guardado</span>
+              </div>
+            </section>
+
+            <aside class="card library-panel" aria-labelledby="library-title">
+              <div class="card-head">
+                <h2 id="library-title">Biblioteca local</h2>
+                <span class="badge" id="library-count">0</span>
+              </div>
+              <p class="field-hint">Tus textos se guardan solo en este navegador. Puedes editarlos, borrarlos y retomar la práctica donde la dejaste.</p>
+              <ul class="library-list" id="library-list"></ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ ESTADÍSTICAS ══════════════ -->
+      <section class="view" id="view-stats" aria-labelledby="stats-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Tu evolución</p>
+          <h1 id="stats-title">Estadísticas</h1>
+          <p class="lede">Cada sesión terminada se guarda aquí. Observa cómo evolucionan tu velocidad y tu precisión con el tiempo.</p>
+        </header>
+
+        <div class="card empty-state" id="stats-empty" hidden>
+          <div class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#icon-chart"/></svg></div>
+          <h2>Todavía no hay sesiones</h2>
+          <p>Completa tu primera lección para empezar a construir tu historial y ver las gráficas de evolución.</p>
+          <button class="btn btn-primary" type="button" id="stats-empty-start">Empezar la lección 1</button>
+        </div>
+
+        <div id="stats-content" hidden>
+          <div class="kpi-grid">
+            <div class="kpi-card card"><span class="kpi-label">Sesiones</span><strong class="kpi-value" id="kpi-sessions">0</strong><small id="kpi-sessions-note">&nbsp;</small></div>
+            <div class="kpi-card card"><span class="kpi-label">Tiempo practicado</span><strong class="kpi-value" id="kpi-time">0 min</strong><small id="kpi-time-note">&nbsp;</small></div>
+            <div class="kpi-card card kpi-accent"><span class="kpi-label">PPS medio · últimas 10</span><strong class="kpi-value" id="kpi-pps">—</strong><small id="kpi-pps-note">&nbsp;</small></div>
+            <div class="kpi-card card"><span class="kpi-label">Precisión media · últimas 10</span><strong class="kpi-value" id="kpi-acc">—</strong><small id="kpi-acc-note">&nbsp;</small></div>
+            <div class="kpi-card card"><span class="kpi-label">Mejor PPS</span><strong class="kpi-value" id="kpi-best">—</strong><small id="kpi-best-note">&nbsp;</small></div>
+          </div>
+
+          <div class="chart-grid">
+            <section class="card chart-card" aria-labelledby="chart-pps-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="chart-pps-title">Evolución de PPS</h2>
+                  <p class="field-hint">Palabras por segundo en tus últimas sesiones</p>
+                </div>
+                <span class="chart-legend"><span class="legend-swatch swatch-accent"></span>PPS</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-pps" role="img" aria-label="Gráfica de evolución de palabras por segundo"></canvas></div>
+            </section>
+            <section class="card chart-card" aria-labelledby="chart-acc-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="chart-acc-title">Evolución de la precisión</h2>
+                  <p class="field-hint">Porcentaje de pulsaciones correctas</p>
+                </div>
+                <span class="chart-legend"><span class="legend-swatch swatch-success"></span>Precisión</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-acc" role="img" aria-label="Gráfica de evolución de la precisión"></canvas></div>
+            </section>
+          </div>
+
+          <div class="stats-two">
+            <section class="card" aria-labelledby="error-keys-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="error-keys-title">Teclas que más fallas</h2>
+                  <p class="field-hint">Histórico acumulado</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button" id="drill-start" title="Genera una práctica dirigida con tus teclas más falladas" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-target"/></svg>Entrenar mis fallos
+                </button>
+              </div>
+              <div id="top-error-keys" class="error-keys"></div>
+            </section>
+            <section class="card" aria-labelledby="plan-summary-title">
+              <div class="card-head">
+                <h2 id="plan-summary-title">Resumen del plan</h2>
+                <span class="field-hint">Lecciones y unidades</span>
+              </div>
+              <div id="plan-summary" class="plan-summary"></div>
+            </section>
+          </div>
+
+          <section class="card history-card" aria-labelledby="history-title">
+            <div class="card-head">
+              <div>
+                <h2 id="history-title">Historial de sesiones</h2>
+                <p class="field-hint" id="history-count">—</p>
+              </div>
+              <div class="field field-inline">
+                <label class="sr-only" for="history-filter">Filtrar historial</label>
+                <select id="history-filter" class="select-input">
+                  <option value="all">Todas las sesiones</option>
+                  <option value="lesson">Solo lecciones</option>
+                  <option value="free">Solo textos libres</option>
+                  <option value="drill">Solo repaso de fallos</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Actividad</th>
+                    <th scope="col" class="num">PPS</th>
+                    <th scope="col" class="num">PPM</th>
+                    <th scope="col" class="num">Precisión</th>
+                    <th scope="col" class="num">Tiempo</th>
+                    <th scope="col" class="num">Errores</th>
+                    <th scope="col" class="num">Estrellas</th>
+                  </tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+              </table>
+              <p class="field-hint table-note" id="history-note" hidden></p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ══════════════ AJUSTES ══════════════ -->
+      <section class="view" id="view-settings" aria-labelledby="settings-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Configuración</p>
+          <h1 id="settings-title">Ajustes</h1>
+          <p class="lede">Adapta la práctica a tu forma de escribir. Los cambios se guardan automáticamente en este navegador.</p>
+        </header>
+
+        <div class="settings-grid">
+          <section class="card setting-group" aria-labelledby="set-appearance-title">
+            <h2 id="set-appearance-title">Apariencia</h2>
+            <p class="field-hint">Elige cómo se ve la interfaz.</p>
+            <div class="field">
+              <span class="field-label" id="theme-group-label">Tema</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="theme-group-label" id="theme-segmented">
+                <button type="button" class="segmented-btn" role="radio" aria-checked="false" data-theme-value="auto">Automático</button>
+                <button type="button" class="segmented-btn" role="radio" aria-checked="false" data-theme-value="light">Claro</button>
+                <button type="button" class="segmented-btn" role="radio" aria-checked="false" data-theme-value="dark">Oscuro</button>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-show-keyboard">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Mostrar teclado virtual</strong><small>Resalta la siguiente tecla, Shift y AltGr.</small></span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="set-show-hands">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Mostrar guía de manos</strong><small>Ilumina el dedo y la mano que deben pulsar.</small></span>
+            </label>
+          </section>
+
+          <section class="card setting-group" aria-labelledby="set-typing-title">
+            <h2 id="set-typing-title">Escritura</h2>
+            <p class="field-hint">Controla cómo se comporta la práctica ante errores y caracteres especiales.</p>
+            <label class="switch">
+              <input type="checkbox" id="set-strict">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Bloquear el avance al fallar</strong><small>Si te equivocas, el cursor no avanza hasta que pulses la tecla correcta. Desactívalo para seguir escribiendo y marcar los errores en rojo.</small></span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="set-tabs">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Convertir tabulaciones en espacios</strong><small>Las tabulaciones de los textos de código se convierten en 4 espacios.</small></span>
+            </label>
+
+            <h3 class="subhead">Opciones por defecto para Textos libres</h3>
+            <label class="switch">
+              <input type="checkbox" id="set-ignore-case">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Ignorar mayúsculas y minúsculas</strong><small>«Hola» y «hola» cuentan como iguales.</small></span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="set-ignore-accents">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Ignorar tildes y diéresis</strong><small>«a» y «á» cuentan como iguales; la ñ se sigue distinguiendo de la n.</small></span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="set-ignore-punct">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Ignorar signos de puntuación</strong><small>Los signos se saltan solos y no hace falta escribirlos.</small></span>
+            </label>
+            <div class="field">
+              <label for="set-chunk-size">Tamaño de fragmento para textos largos</label>
+              <select id="set-chunk-size" class="select-input">
+                <option value="300">Corto · 300 caracteres</option>
+                <option value="500">Medio · 500 caracteres</option>
+                <option value="800">Largo · 800 caracteres</option>
+                <option value="1200">Muy largo · 1200 caracteres</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="card setting-group" aria-labelledby="set-sound-title">
+            <h2 id="set-sound-title">Sonido y ritmo</h2>
+            <p class="field-hint">Sonidos sintetizados en el navegador, sin archivos externos.</p>
+            <label class="switch">
+              <input type="checkbox" id="set-sound">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text"><strong>Sonido al teclear</strong><small>Un clic suave en cada acierto y un tono grave al fallar.</small></span>
+            </label>
+            <div class="shortcut-list">
+              <div><kbd>Esc</kbd><span>Pausar o reanudar la sesión</span></div>
+              <div><kbd>Tab</kbd> + <kbd>Enter</kbd><span>Reiniciar la lección o el fragmento actual</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>F5</kbd><span>Recargar la página (no afecta a tu progreso)</span></div>
+            </div>
+          </section>
+
+          <section class="card setting-group" aria-labelledby="set-data-title">
+            <h2 id="set-data-title">Tus datos</h2>
+            <p class="field-hint">Todo el progreso (lecciones, historial, textos y ajustes) se guarda en <code>localStorage</code>. Exporta un JSON para respaldarlo o llevarlo a otro dispositivo.</p>
+            <div class="data-actions">
+              <button class="btn btn-secondary" type="button" id="export-btn"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Exportar progreso (.json)</button>
+              <button class="btn btn-secondary" type="button" id="import-btn"><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>Importar progreso</button>
+              <input type="file" id="import-file" accept=".json,application/json" hidden>
+              <button class="btn btn-danger-ghost" type="button" id="reset-btn"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>Reiniciar todo</button>
+            </div>
+            <p class="field-hint" id="storage-info"></p>
+          </section>
+
+          <section class="card setting-group" aria-labelledby="set-about-title">
+            <h2 id="set-about-title">Cómo se calcula</h2>
+            <div class="formula-list">
+              <p><strong>PPS</strong> (palabras por segundo) = (caracteres escritos correctamente ÷ 5) ÷ segundos transcurridos.</p>
+              <p><strong>PPM</strong> (palabras por minuto) = PPS × 60.</p>
+              <p><strong>Precisión</strong> = pulsaciones correctas ÷ pulsaciones totales × 100.</p>
+              <p><strong>Estrellas</strong>: ★ con 90% de precisión; ★★ con 95% y 0,35 PPS; ★★★ con 98% y 0,50 PPS.</p>
+              <p><strong>Desbloqueo</strong>: cada lección se desbloquea al completar la anterior con un 90% de precisión mínimo.</p>
+            </div>
+          </section>
+
+          <section class="card setting-group" aria-labelledby="set-privacy-title">
+            <h2 id="set-privacy-title">Privacidad y accesibilidad</h2>
+            <p class="field-hint">Pulso es una aplicación 100% estática: no hay inicio de sesión, no se envía nada a ningún servidor y no se usan cookies ni rastreadores. Las URLs que cargas en Textos libres se piden directamente desde tu navegador al sitio indicado.</p>
+            <p class="field-hint">Atajos de accesibilidad: todo se puede manejar con teclado, el foco es siempre visible y los avisos importantes se anuncian con regiones ARIA. La práctica usa un cuadro de escritura oculto para capturar correctamente tildes y símbolos.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- ══════════════ PRÁCTICA ══════════════ -->
+      <section class="view view-practice" id="view-practice" aria-labelledby="practice-title" hidden>
+        <div class="practice-bar">
+          <button class="btn btn-ghost btn-sm" type="button" id="practice-exit"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>Salir</button>
+          <div class="practice-heading">
+            <span class="eyebrow" id="practice-kicker">Lección 01</span>
+            <h1 id="practice-title">Título</h1>
+          </div>
+          <div class="live-stats" aria-hidden="true">
+            <div><span>PPS</span><strong id="live-pps">0,00</strong></div>
+            <div><span>Precisión</span><strong id="live-acc">100%</strong></div>
+            <div><span>Tiempo</span><strong id="live-time">0:00</strong></div>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" id="practice-pause"><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg>Pausa</button>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-label="Progreso de la práctica" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="practice-progress">
+          <div class="progress-fill" id="practice-progress-fill"></div>
+        </div>
+
+        <div class="practice-meta-bar">
+          <p class="practice-tip" id="practice-tip">Coloca los dedos sobre la fila base.</p>
+          <div class="practice-badges">
+            <span class="badge" id="practice-mode-badge">Estricto</span>
+            <span class="badge" id="practice-errors">0 errores</span>
+          </div>
+        </div>
+
+        <div class="typing-panel card" id="typing-panel">
+          <div class="typing-scroll" id="typing-scroll">
+            <div class="typing-text" id="typing-text" aria-hidden="true"></div>
+          </div>
+          <textarea id="typing-input" class="typing-input" aria-label="Área de escritura. Escribe el texto que aparece en pantalla." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" wrap="off"></textarea>
+          <p class="typing-click-hint" id="typing-click-hint" hidden>Haz clic aquí para seguir escribiendo</p>
+          <p class="sr-only" id="practice-live" aria-live="polite"></p>
+        </div>
+
+        <div class="practice-bottom">
+          <section class="card keyboard-card" id="keyboard-card" aria-label="Teclado virtual en disposición española">
+            <div class="keyboard-head">
+              <p class="finger-hint" id="finger-hint"><span class="finger-dot" id="finger-dot" aria-hidden="true"></span><span id="finger-hint-text">Coloca los dedos en la fila base</span></p>
+              <span class="field-hint keyboard-layout-note">Disposición española</span>
+            </div>
+            <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+          </section>
+
+          <section class="card hands-card" id="hands-card" aria-label="Guía de manos y dedos">
+            <div class="hands-wrap">
+              <div class="hand-col" id="hand-left-col">
+                <svg class="hand-svg" viewBox="0 0 200 180" role="img" aria-label="Mano izquierda">
+                  <g data-side="left">
+                    <g class="finger" data-finger="left-pinky"><rect x="34" y="50" width="23" height="66" rx="11.5"/></g>
+                    <g class="finger" data-finger="left-ring"><rect x="62" y="30" width="24" height="86" rx="12"/></g>
+                    <g class="finger" data-finger="left-middle"><rect x="91" y="20" width="25" height="96" rx="12.5"/></g>
+                    <g class="finger" data-finger="left-index"><rect x="121" y="34" width="25" height="82" rx="12.5"/></g>
+                    <path class="palm" d="M40 86h112a22 22 0 0 1 22 22v30a28 28 0 0 1-28 28H46a28 28 0 0 1-28-28v-30a22 22 0 0 1 22-22z"/>
+                    <g class="finger" data-finger="left-thumb"><rect x="148" y="88" width="23" height="66" rx="11.5" transform="rotate(-32 159.5 121)"/></g>
+                  </g>
+                </svg>
+                <span class="hand-label" id="hand-left-label">Izquierda</span>
+              </div>
+              <div class="hand-col" id="hand-right-col">
+                <svg class="hand-svg" viewBox="0 0 200 180" role="img" aria-label="Mano derecha">
+                  <g data-side="right" transform="translate(200 0) scale(-1 1)">
+                    <g class="finger" data-finger="right-pinky"><rect x="34" y="50" width="23" height="66" rx="11.5"/></g>
+                    <g class="finger" data-finger="right-ring"><rect x="62" y="30" width="24" height="86" rx="12"/></g>
+                    <g class="finger" data-finger="right-middle"><rect x="91" y="20" width="25" height="96" rx="12.5"/></g>
+                    <g class="finger" data-finger="right-index"><rect x="121" y="34" width="25" height="82" rx="12.5"/></g>
+                    <path class="palm" d="M40 86h112a22 22 0 0 1 22 22v30a28 28 0 0 1-28 28H46a28 28 0 0 1-28-28v-30a22 22 0 0 1 22-22z"/>
+                    <g class="finger" data-finger="right-thumb"><rect x="148" y="88" width="23" height="66" rx="11.5" transform="rotate(-32 159.5 121)"/></g>
+                  </g>
+                </svg>
+                <span class="hand-label" id="hand-right-label">Derecha</span>
+              </div>
+            </div>
+            <div class="finger-legend" aria-hidden="true">
+              <span><i class="fl fl-pinky"></i>Meñique</span>
+              <span><i class="fl fl-ring"></i>Anular</span>
+              <span><i class="fl fl-middle"></i>Medio</span>
+              <span><i class="fl fl-index"></i>Índice</span>
+              <span><i class="fl fl-thumb"></i>Pulgar</span>
+            </div>
+          </section>
+        </div>
+
+        <p class="shortcuts-hint"><kbd>Esc</kbd> pausa o reanuda · <kbd>Tab</kbd> y luego <kbd>Enter</kbd> reinicia · el cronómetro empieza con la primera tecla</p>
+
+        <div class="pause-overlay" id="pause-overlay" hidden>
+          <div class="pause-card card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <p class="eyebrow">Sesión en pausa</p>
+            <h2 id="pause-title">Tómate un respiro</h2>
+            <p id="pause-reason" class="pause-reason">El cronómetro está detenido. Reanuda para seguir donde lo dejaste.</p>
+            <div class="pause-stats">
+              <div><span>PPS</span><strong id="pause-pps">0,00</strong></div>
+              <div><span>Precisión</span><strong id="pause-acc">100%</strong></div>
+            </div>
+            <div class="pause-actions">
+              <button class="btn btn-primary" type="button" id="pause-resume">Reanudar</button>
+              <button class="btn btn-secondary" type="button" id="pause-restart">Reiniciar</button>
+              <button class="btn btn-ghost" type="button" id="pause-exit">Salir</button>
+            </div>
+            <label class="switch switch-compact">
+              <input type="checkbox" id="pause-strict">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-text">Bloquear el avance al fallar</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ RESULTADOS ══════════════ -->
+      <section class="view view-results" id="view-results" aria-labelledby="results-title" hidden>
+        <div class="results-card card">
+          <div class="results-top">
+            <div class="results-copy">
+              <p class="eyebrow" id="results-kicker">Resultado</p>
+              <h1 id="results-title">¡Buen trabajo!</h1>
+              <div class="stars-big" id="results-stars" aria-hidden="true"></div>
+              <p class="results-message" id="results-message"></p>
+            </div>
+            <div class="pps-display">
+              <span class="pps-label">PPS</span>
+              <strong id="results-pps">0,00</strong>
+              <span class="pps-sub">palabras por segundo</span>
+              <span class="pps-ppm" id="results-ppm">0 PPM</span>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <div class="stat-tile">
+              <span>Precisión</span>
+              <strong id="results-acc">—</strong>
+              <small id="results-acc-note">&nbsp;</small>
+            </div>
+            <div class="stat-tile">
+              <span>Tiempo total</span>
+              <strong id="results-time">—</strong>
+              <small id="results-time-note">&nbsp;</small>
+            </div>
+            <div class="stat-tile">
+              <span>Errores</span>
+              <strong id="results-errors">—</strong>
+              <small id="results-errors-note">&nbsp;</small>
+            </div>
+            <div class="stat-tile">
+              <span>Mejor anterior</span>
+              <strong id="results-prev">—</strong>
+              <small id="results-delta">&nbsp;</small>
+            </div>
+          </div>
+
+          <div class="results-detail">
+            <div class="key-errors-box">
+              <h2>Teclas que más fallaste</h2>
+              <div class="key-chips" id="results-keys"></div>
+            </div>
+            <div class="formula-box">
+              <h2>Fórmula</h2>
+              <p>PPS = (caracteres correctos ÷ 5) ÷ segundos<br>PPM = PPS × 60</p>
+            </div>
+          </div>
+
+          <div class="unlock-banner unlock-inline" id="results-unlock" hidden>
+            <div class="unlock-icon" aria-hidden="true"><svg class="icon"><use href="#icon-sparkles"/></svg></div>
+            <div>
+              <h2>¡Has desbloqueado Textos libres!</h2>
+              <p>Ya puedes practicar con tus propios textos y código fuente.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" id="results-go-free">Ir a Textos libres</button>
+          </div>
+
+          <div class="results-actions">
+            <button class="btn btn-secondary" type="button" id="results-repeat"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Repetir</button>
+            <button class="btn btn-primary" type="button" id="results-next">Siguiente lección<svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg></button>
+            <button class="btn btn-ghost" type="button" id="results-menu">Volver al menú</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>Pulso</strong> · Entrenador de mecanografía en español.</p>
+      <p>HTML, CSS y JavaScript sin dependencias · Tu progreso se guarda solo en este navegador.</p>
+    </footer>
+  </div>
+
+  <!-- Avisos -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Diálogo de confirmación -->
+  <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="modal-body">
+      <h2 id="confirm-title">¿Seguro?</h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="submit" value="cancel" id="confirm-cancel">Cancelar</button>
+        <button class="btn btn-primary" type="submit" value="ok" id="confirm-ok">Aceptar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Diálogo de configuración de sesión libre -->
+  <dialog class="modal" id="session-dialog" aria-labelledby="session-title">
+    <form method="dialog" class="modal-body">
+      <p class="eyebrow">Configurar sesión</p>
+      <h2 id="session-title">Texto</h2>
+      <p class="field-hint" id="session-subtitle"></p>
+      <div class="session-fields">
+        <div class="field">
+          <label for="session-chunk">Fragmento</label>
+          <select id="session-chunk" class="select-input"></select>
+        </div>
+        <div class="field">
+          <label for="session-size">Tamaño de fragmento</label>
+          <select id="session-size" class="select-input">
+            <option value="300">Corto · 300 caracteres</option>
+            <option value="500">Medio · 500 caracteres</option>
+            <option value="800">Largo · 800 caracteres</option>
+            <option value="1200">Muy largo · 1200 caracteres</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="check-group">
+        <legend>Opciones de comparación</legend>
+        <label class="check"><input type="checkbox" id="session-ignore-case"><span>Ignorar mayúsculas y minúsculas</span></label>
+        <label class="check"><input type="checkbox" id="session-ignore-accents"><span>Ignorar tildes y diéresis</span></label>
+        <label class="check"><input type="checkbox" id="session-ignore-punct"><span>Ignorar signos de puntuación</span></label>
+        <label class="check"><input type="checkbox" id="session-tabs"><span>Convertir tabulaciones en 4 espacios</span></label>
+      </fieldset>
+      <p class="field-hint" id="session-info"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="submit" value="cancel" id="session-cancel">Cancelar</button>
+        <button class="btn btn-primary" type="submit" value="ok" id="session-start">Empezar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Pulso necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</div>
+  </noscript>
+</body>
+</html>
