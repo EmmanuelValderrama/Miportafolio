@@ -1,6 +1,10 @@
-# Pulso · Entrenador de mecanografía en español
+# Pulso - Entrenador de mecanografía en español
 
-Aplicación web **100 % estática** (HTML, CSS y JavaScript puro, sin frameworks, sin build y sin backend) para aprender a escribir a máquina con la disposición española. Funciona abriendo `index.html` directamente desde el disco (`file://`) o publicada en GitHub Pages, y guarda todo el progreso en el `localStorage` del navegador.
+Aplicación web estática para aprender y practicar mecanografía con la distribución española. Está construida con HTML, CSS y JavaScript puro, sin frameworks, procesos de compilación ni backend.
+
+**Demo:** https://emmanuelvalderrama.github.io/Miportafolio/
+
+Todo el progreso se guarda localmente en el navegador mediante `localStorage`; no requiere cuentas ni envía datos a un servidor propio.
 
 ## Funciones
 
@@ -17,7 +21,7 @@ Aplicación web **100 % estática** (HTML, CSS y JavaScript puro, sin frameworks
 - **Repaso de fallos**: desde Estadísticas puedes generar una práctica dirigida con tus 4 teclas más falladas (combinadas con vocales para entrenar transiciones). Se registra en el historial como sesión de repaso, tiene sus propias estrellas y mejora con «Repetir».
 - **Extras**: tema claro/oscuro/automático, sonidos de tecla y error sintetizados con Web Audio (se pueden silenciar), atajos de teclado (`Esc` pausa/reanuda, `Tab` y luego `Enter` reinicia), accesibilidad (contraste, foco visible, ARIA) y aviso en pantallas pequeñas recomendando un teclado físico.
 
-## Estructura de archivos
+## Estructura del proyecto
 
 ```text
 .
@@ -27,11 +31,10 @@ Aplicación web **100 % estática** (HTML, CSS y JavaScript puro, sin frameworks
 ├── data/
 │   ├── lessons.js      Unidades, 35 lecciones y reglas de estrellas (window.PULSO_DATA)
 │   └── samples.js      Textos de ejemplo para la biblioteca (window.PULSO_DATA)
-├── .nojekyll           Evita el procesamiento de Jekyll en GitHub Pages
 └── README.md           Este archivo
 ```
 
-No hay dependencias externas, ni fuentes, ni imágenes remotas: todos los recursos son locales y las rutas son relativas.
+No hay dependencias externas ni recursos remotos. Las fuentes, imágenes y archivos JavaScript necesarios están disponibles localmente y las rutas usan referencias relativas.
 
 ## Probarlo en local
 
@@ -51,30 +54,20 @@ También sirve `npx serve .` o cualquier servidor estático.
 
 > Nota: la carga de textos desde una URL usa `fetch` directamente desde el navegador. Algunos sitios bloquean peticiones externas por CORS; en ese caso la app lo explica y ofrece pegar el texto manualmente en la pestaña «Pegar».
 
-## Publicarlo en GitHub Pages
+## Despliegue
 
-1. Crea un repositorio nuevo en GitHub (por ejemplo `pulso-mecanografia`).
-2. Sube el contenido de esta carpeta a la raíz del repositorio (no subas la carpeta contenedora, sino `index.html`, `styles.css`, `app.js`, `data/`, `.nojekyll` y `README.md`):
+El proyecto está publicado con GitHub Pages en la raíz del repositorio:
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Pulso: entrenador de mecanografía"
-   git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
-   git push -u origin main
-   ```
+```text
+https://emmanuelvalderrama.github.io/Miportafolio/
+```
 
-3. En GitHub, entra en **Settings → Pages**.
-4. En **Build and deployment → Source**, elige **Deploy from a branch**.
-5. Selecciona la rama `main` y la carpeta `/ (root)` y pulsa **Save**.
-6. En uno o dos minutos tu app estará en:
+Para publicar cambios en esa misma URL:
 
-   ```text
-   https://TU-USUARIO.github.io/TU-REPO/
-   ```
-
-7. Si haces cambios, vuelve a hacer `git push`; GitHub Pages se actualiza automáticamente. El archivo `.nojekyll` evita que Jekyll ignore archivos o carpetas que empiecen por guion bajo.
+1. Haz cambios sobre los archivos del proyecto.
+2. Confirma los cambios en la rama `main`.
+3. Sube el commit con `git push origin main`.
+4. En GitHub, comprueba **Settings → Pages**. El sitio debe usar **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`.
 
 ## Atajos y detalles útiles
 
